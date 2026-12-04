@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="r-authoring-faq" xml:lang="zh-CN">
+  <title>智能体文档写作常见问答</title>
+  <shortdesc>回答提示词、知识库、工作流、示例、版本记录和发布之间容易混淆的问题。</shortdesc>
+  <refbody>
+    <section><title>已经有提示词，还需要写什么？</title><p>提示词说明模型应遵循的规则；用户还需要知道访问前提、输入要求、操作方法、结果结构、限制及出错后的处理。将角色和原则写进概述，把用户动作写进任务，参数与格式写进参考主题。</p></section>
+    <section><title>功能还未全部实现，可以开始写吗？</title><p>可以。把设计目标、已实现配置和已验证结果分别记录。完成一次真实运行后，补上模型、提示词、知识文件版本及日期，再更新功能状态。</p></section>
+    <section><title>知识库文档怎样写？</title><p>说明每个文件的来源、版本、提炼方式、范围、更新规则和检索条件。一般编写规则与语料统计发现分别标记。单次命中结论要有检索记录，不能仅凭译文像某种风格就推断已经命中。</p></section>
+    <section><title>工作流图能表示模型内部思考吗？</title><p>工作流图可以说明任务的逻辑阶段。独立平台节点、工具调用和执行顺序应有对应编排或日志。避免把提示词中的六个步骤直接写成已运行的六个独立模块。</p></section>
+    <section><title>模型参数要写到什么程度？</title><p>记录平台显示的模型名称与版本、实际可配置参数、协议、上下文处理、提示词及知识文件版本。对不清楚含义的参数保留原值并标待确认；不推断隐藏的模型设置。</p></section>
+    <section><title>示例必须与每次生成结果完全相同吗？</title><p>不需要。写清输出结构与检查点，记录示例是否为真实运行、编写者参考或自拟练习。检查事实和任务完成情况，避免承诺逐字一致。正式评测的样本、方法和结论另行记录。</p></section>
+    <section><title>截图和文字步骤怎样配合？</title><p>截图展示位置或状态，文字说明动作和预期结果。步骤不能只写“如图操作”。为图片提供替代文字，标明适用版本；修订图片保留原文件，新图使用有含义的后缀。</p></section>
+    <section><title>如何判断文档已经够用？</title><p>请未参与搭建的人找到入口、准备输入、完成一次任务，并处理一个常见问题。记录其需要口头帮助的地方。能独立完成后，再检查格式、链接和发布结果。</p></section>
+    <section><title>改了模板为什么主网站没有变化？</title><p>模板和完整案例是独立地图，主网站有自己的入口。改模板不会替换智译国传文档。新增主文档章节需更新主地图；推送后还需确认对应提交的构建与部署成功。</p></section>
+    <section><title>本地检查通过是否意味着智能体质量合格？</title><p>源文件检查、DITA 构建和网页链接检查只验证文档能否发布与浏览。智能体效果需要实际任务、明确评价标准及运行证据。教学参考修订不能代替实验结果。</p></section>
+    <section>
+      <title>可以怎样练习与验收？</title>
+      <simpletable>
+        <sthead><stentry>练习</stentry><stentry>验收标准</stentry></sthead>
+        <strow><stentry>把审校案例改成自己的智能体</stentry><stentry>四篇主题的用户、入口、输入输出与版本一致，读者不需要猜测填写提示。</stentry></strow>
+        <strow><stentry>把一条抽象规则写成操作与示例</stentry><stentry>有明确用户动作、可观察结果，以及来源清楚的材料和检查点。</stentry></strow>
+        <strow><stentry>让同学试读快速开始</stentry><stentry>记录其独立完成任务时遇到的疑问，修订后能按文字完成一次任务。</stentry></strow>
+      </simpletable>
+    </section>
+  </refbody>
+</reference>

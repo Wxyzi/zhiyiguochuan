@@ -57,7 +57,7 @@ git push origin main</codeblock>
           <simpletable>
             <sthead><stentry>现象</stentry><stentry>检查与处理</stentry></sthead>
             <strow><stentry>GitHub 没有新提交</stentry><stentry>检查是否已保存、加入暂存区、提交并推送；核对远程地址和分支。</stentry></strow>
-            <strow><stentry>没有触发工作流</stentry><stentry>检查分支和路径条件。本项目监测 maps、topics、templates、scripts、styles、ditaval、README 和工作流。</stentry></strow>
+            <strow><stentry>没有触发工作流</stentry><stentry>检查分支和路径条件。本项目监测 maps、topics、templates、examples、scripts、tests、styles、ditaval、README 和工作流。</stentry></strow>
             <strow><stentry>构建失败</stentry><stentry>打开失败步骤日志，检查 XML、引用、图片或 PDF 字体错误；修复源文件后重新提交。</stentry></strow>
             <strow><stentry>构建通过但部署失败</stentry><stentry>检查 Pages 是否启用、来源是否为 GitHub Actions，以及部署权限、环境限制和日志中的具体错误。</stentry></strow>
             <strow><stentry>部署通过但看见旧内容</stentry><stentry>核对成功任务的提交号、网址与实际修改章节，并刷新缓存。</stentry></strow>

@@ -1,5 +1,8 @@
 # === 构建产物 (由 CI 自动生成,不入库) ===
 build/
+**/build/
+__pycache__/
+*.pyc
 maps/temp/
 maps/out/
 *.pdf

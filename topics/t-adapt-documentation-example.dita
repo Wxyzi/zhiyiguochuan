@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="t-adapt-documentation-example" xml:lang="zh-CN">
+  <title>把完整案例改写为自己的智能体文档</title>
+  <shortdesc>对照功能事实表、完整案例和空白模板，把产品材料转成概述、任务、格式与问题处理四篇主题。</shortdesc>
+  <taskbody>
+    <prereq><p>准备自己的智能体配置和一次真实运行记录。也可以先用本仓库的“科技新闻译文审校助手”教学材料练习；教学材料不代表已部署产品。</p></prereq>
+    <context><p>先阅读<xref href="https://wxyzi.github.io/zhiyiguochuan/examples/review-assistant/" scope="external" format="html">完整案例网页</xref>，源文件位于 <filepath>examples/review-assistant/</filepath>。其 <filepath>agent-spec.md</filepath> 演示如何区分设计要求和运行证据。</p></context>
+    <steps>
+      <step><cmd>列出产品事实、约定和待确认项。</cmd><info><p>照事实表记录用户、输入、输出、模型、知识库、工具、版本和依据。尚未测试的功能保留“待验证”，不要用设计要求代替运行结果。</p></info></step>
+      <step><cmd>将内容分配到四类读者问题。</cmd><info><simpletable><sthead><stentry>现有材料</stentry><stentry>写入位置</stentry></sthead><strow><stentry>角色、人群、任务、限制</stentry><stentry>概述 concept</stentry></strow><strow><stentry>从入口到保存成果的操作</stentry><stentry>快速开始 task</stentry></strow><strow><stentry>输入条件、结果结构及样例</stentry><stentry>输入输出 reference</stentry></strow><strow><stentry>失败现象、原因及恢复方法</stentry><stentry>问题处理 reference</stentry></strow></simpletable></info></step>
+      <step><cmd>复制模板并替换成自己的产品内容。</cmd><info><p>复制 <filepath>templates/agent-docs/</filepath> 或完整案例到独立目录，保留相对结构。在 Oxygen 中打开根目录 <filepath>agent.ditamap</filepath>；替换名称、前提、示例、配置版本和限制。</p></info></step>
+      <step><cmd>把功能宣传改成可检查的描述。</cmd><info><p>例如，把“精准识别所有翻译错误”改为“对照双语材料检查数字、限定语、归因和研发阶段，并列出需人工确认的疑点”；把“智能审校”改写为提交材料、查看问题表和确认修订的操作。</p></info></step>
+      <step><cmd>用真实输入核对任务和参考文档。</cmd><info><p>让新用户按文档完成一次任务，保留材料、环境、实际输出和问题记录。示例答案可以辅助解释完成标准，但不能作为模型效果数据。</p></info></step>
+      <step><cmd>验证并发布自己的文档集。</cmd><info><p>运行地图完整性检查并预览 HTML/PDF。在本仓库根目录可执行 <codeph>python scripts/check_docs.py</codeph> 做源文件快速检查，实际 DITA 语法和引用解析仍以构建结果为准。</p></info></step>
+    </steps>
+    <result><p>形成一套内容对应自己产品、能供新用户执行的四篇主题，并有运行记录说明适用版本。</p></result>
+    <postreq><p>常见疑问见<xref href="r-authoring-faq.dita">智能体文档写作问答</xref>，同步步骤见<xref href="t-sync-github-pages.dita">GitHub 与 Pages 发布</xref>。</p></postreq>
+  </taskbody>
+</task>

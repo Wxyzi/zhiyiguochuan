@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="review-assistant-quick-start" xml:lang="zh-CN">
+  <title>完成一次双语审校：任务写法示例</title>
+  <shortdesc>按准备材料、提交请求、核对问题和保存修订的顺序，说明用户如何完成审校任务。</shortdesc>
+  <taskbody>
+    <prereq><p>实际使用前，部署者需要配置符合本案例约定的智能体并提供可访问入口。以下步骤用于演示任务文档的写法，当前目录没有可运行的智能体服务。</p></prereq>
+    <context><p>准备对应的中文原文与英文待审稿，避免将不同版本的材料混为一对。自拟双语材料见<xref href="r-input-output.dita">输入输出参考</xref>。</p></context>
+    <steps>
+      <step><cmd>在已配置的智能体中开启新会话。</cmd><info><p>记录使用的模型、提示词版本、知识库状态和日期；这些值由部署者填写。</p></info></step>
+      <step><cmd>提交双语材料并明确审校要求。</cmd><info><codeblock>请对照中文原文检查英文待审稿中的数字、限定语、消息来源与研发阶段。
+输出问题表、参考修订稿和人工复核提示。
+中文原文：粘贴本次原文。
+英文待审稿：粘贴与原文对应的待审稿。</codeblock></info></step>
+      <step><cmd>逐项核对输出问题表的原文依据。</cmd><info><p>检查“约20%”是否仍保留近似限定，“团队表示”是否被加强为证实，以及实验室测试阶段是否被改写成商业应用。</p></info><stepresult><p>每条疑点有原文片段、英文对应片段及具体修改理由。此处为完成标准，尚未证明实际智能体能够达到。</p></stepresult></step>
+      <step><cmd>人工确认修订并保存审校记录。</cmd><info><p>保留源文、待审稿、实际输出、最终修订及配置版本；不要用教学参考答案替代运行记录。</p></info></step>
+    </steps>
+    <result><p>一次实际任务的完成标准是：用户能够解释修改依据，并保存人工确认的修订稿。</p></result>
+    <postreq><p>输出不符时按<xref href="r-troubleshooting.dita">常见问题</xref>排查，并记录实际出现的问题。</p></postreq>
+  </taskbody>
+</task>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="review-assistant-overview" xml:lang="zh-CN">
+  <title>科技新闻译文审校助手概述</title>
+  <shortdesc>本教学案例面向科技新闻译者和编辑，演示如何记录双语审校任务及其输出要求。</shortdesc>
+  <conbody>
+    <note type="important">本案例是文档写作示范。平台、模型和运行入口尚未配置，示例输出由编写者拟写，不是模型评测结果。</note>
+    <section>
+      <title>任务与读者</title>
+      <p>译者提供中文原文与英文待审稿，对照数字、限定语、归因表达和研发阶段查找可能改变原意的表述。目标成果是供编辑继续审校的问题表和参考修订稿。</p>
+    </section>
+    <section>
+      <title>功能约定</title>
+      <ul>
+        <li>按原文和待审稿的对应片段列出疑点及修改依据。</li>
+        <li>保留“约、预计、仍处于”等限定信息，不把计划或测试写成既成应用。</li>
+        <li>没有发现问题时说明检查范围；材料不足时提出具体待确认事项。</li>
+      </ul>
+    </section>
+    <section>
+      <title>范围与限制</title>
+      <p>此设计使用用户提供的双语材料进行比对，不承诺核实新闻的真实性，也不包含联网检索、知识库命中或模型训练。实际部署者应根据平台设置补充版本与验证记录。</p>
+      <p>如何按要求组织一次审校见<xref href="t-quick-start.dita">快速开始</xref>，完整教学材料见<xref href="r-input-output.dita">输入和输出示例</xref>。</p>
+    </section>
+  </conbody>
+</concept>

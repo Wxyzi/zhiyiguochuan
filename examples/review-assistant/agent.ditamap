@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="review-assistant-docs" xml:lang="zh-CN">
+  <title>科技新闻译文审校助手：完整文档示例</title>
+  <topicmeta><shortdesc>一套编写者自拟的教学文档，展示概述、任务、格式和问题处理的完整写法；不表示已经部署或完成模型评测。</shortdesc></topicmeta>
+  <topicref href="topics/c-overview.dita" type="concept"/>
+  <topicref href="topics/t-quick-start.dita" type="task"/>
+  <topicref href="topics/r-input-output.dita" type="reference"/>
+  <topicref href="topics/r-troubleshooting.dita" type="reference"/>
+</map>

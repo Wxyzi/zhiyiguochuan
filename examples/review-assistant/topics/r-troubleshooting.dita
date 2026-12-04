@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="review-assistant-troubleshooting" xml:lang="zh-CN">
+  <title>审校任务问题处理示例</title>
+  <shortdesc>按可观察现象组织原因、处理动作和恢复检查，供部署者补充真实问题记录。</shortdesc>
+  <refbody>
+    <section>
+      <title>排查参考</title>
+      <p>下表是设计阶段的处理建议；是否能解决实际问题需要在部署后验证。</p>
+      <simpletable relcolwidth="1.4* 1.6* 2.5* 2*">
+        <sthead><stentry>现象</stentry><stentry>可能原因</stentry><stentry>处理动作</stentry><stentry>恢复检查</stentry></sthead>
+        <strow><stentry>直接重新翻译，没有问题表</stentry><stentry>任务或输出要求不明确</stentry><stentry>补充双语审校任务和三部分输出要求</stentry><stentry>疑点有原文及待审稿片段</stentry></strow>
+        <strow><stentry>指出问题但没有原文依据</stentry><stentry>材料不对应或结论过于笼统</stentry><stentry>确认双语版本一致，要求列出具体对应片段</stentry><stentry>每条修改可对照原文</stentry></strow>
+        <strow><stentry>自行补充电池参数或团队身份</stentry><stentry>将背景推测当成事实</stentry><stentry>删除无依据补充，将必要疑点交人工核实</stentry><stentry>修订稿只包含原文支持的信息</stentry></strow>
+        <strow><stentry>新会话与旧会话输出不同</stentry><stentry>上下文或生成随机性影响</stentry><stentry>记录环境及版本，以检查点判断结果</stentry><stentry>比较事实保留，不要求逐字一致</stentry></strow>
+      </simpletable>
+    </section>
+  </refbody>
+</reference>

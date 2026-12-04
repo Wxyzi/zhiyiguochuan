@@ -7,7 +7,7 @@
     <author>资料开发团队</author>
     <critdates>
       <created date="2026-06-04"/>
-      <revised modified="2026-10-24"/>
+      <revised modified="2026-12-03"/>
     </critdates>
   </topicmeta>
 
@@ -33,6 +33,8 @@
   <topichead navtitle="为自己的智能体撰写文档">
     <topicref href="../topics/t-write-agent-documentation.dita" type="task"/>
     <topicref href="../topics/r-agent-documentation-template.dita" type="reference"/>
+    <topicref href="../topics/t-adapt-documentation-example.dita" type="task"/>
+    <topicref href="../topics/r-authoring-faq.dita" type="reference"/>
   </topichead>
 
   <topichead navtitle="维护者说明">

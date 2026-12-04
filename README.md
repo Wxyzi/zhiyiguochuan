@@ -2,6 +2,8 @@
 
 [在线阅读](https://wxyzi.github.io/zhiyiguochuan/) · [下载 PDF](https://wxyzi.github.io/zhiyiguochuan/pdf/zhiya-guochuan-agent.pdf) · [构建与发布状态](https://github.com/Wxyzi/zhiyiguochuan/actions)
 
+[![文档构建](https://github.com/Wxyzi/zhiyiguochuan/actions/workflows/docs.yml/badge.svg)](https://github.com/Wxyzi/zhiyiguochuan/actions/workflows/docs.yml)
+
 这是“智译国传”中文科技新闻汉译英智能体的 DITA 技术文档项目，也是一套**为自己的智能体编写文档的示例**。你可以学习如何整理功能、写操作步骤、记录知识库与模型配置，并将文档发布成网页和 PDF。
 
 智能体在扣子平台运行；Oxygen 编辑本地文档；Git 保存版本；GitHub Actions 构建文档；GitHub Pages 展示构建结果。更新本仓库不会自动修改扣子中的提示词、知识库或模型设置。
@@ -14,10 +16,31 @@
 | 学习为自己的智能体写文档 | [从零编写智能体技术文档](topics/t-write-agent-documentation.dita) |
 | 查看各章节写什么、如何证明功能 | [智能体文档结构与填写模板](topics/r-agent-documentation-template.dita) |
 | 直接创建自己的 DITA 文档集 | [最小示例地图](templates/agent-docs/agent.ditamap) |
+| 对照已经写好的完整案例学习 | [科技新闻译文审校助手](examples/review-assistant/README.md) · [在线阅读](https://wxyzi.github.io/zhiyiguochuan/examples/review-assistant/) |
+| 把案例迁移到自己的智能体 | [案例改写步骤](topics/t-adapt-documentation-example.dita) |
+| 解答提示词、模型、知识库与文档的区别 | [写作常见问答](topics/r-authoring-faq.dita) |
 | 在 Oxygen 中修改并检查文档 | [编辑、验证和发布](topics/t-author-and-validate-in-oxygen.dita) |
 | 把修改同步到 GitHub 和 Pages | [同步与发布步骤](topics/t-sync-github-pages.dita) |
 
 GitHub 上的 `.dita` 文件是 XML 源文件，排版后的阅读版本请从上方“在线阅读”进入。
+
+## 建议学习路线
+
+- **第一次接触智能体文档**：写作教程 → 完整案例 → 四篇空白模板 → 新用户试读。
+- **已有自己的智能体**：整理配置与运行依据 → 对照章节模板填写 → 按案例改写步骤补充示例与问题处理。
+- **维护现有仓库**：运行源文件检查 → 本地预览 → 提交推送 → 核对 Actions 与 Pages。
+
+## 完整案例：从功能事实表到四篇主题
+
+新增的 [review-assistant](examples/review-assistant/) 演示“科技新闻译文审校助手”的文档写法：
+
+1. [功能事实表](examples/review-assistant/agent-spec.md)记录任务、输入输出、材料依据和待确认配置。
+2. [概述](examples/review-assistant/topics/c-overview.dita)交代目标用户、功能约定和范围。
+3. [快速开始](examples/review-assistant/topics/t-quick-start.dita)说明用户动作与可观察结果。
+4. [输入输出](examples/review-assistant/topics/r-input-output.dita)给出自拟双语材料、问题表和参考修订。
+5. [问题处理](examples/review-assistant/topics/r-troubleshooting.dita)说明现象、原因、动作和恢复检查。
+
+案例中“约20%”“团队表示”“实验室测试阶段”的处理，展示如何把抽象翻译规则变成检查点。**它是完整文档示范，没有部署智能体，也没有生成模型评测结果。**
 
 ## 如何为自己的智能体写文档
 
@@ -77,7 +100,13 @@ zhiya-guochuan-agent-doc/
   styles/
     zh-cn-pdf.css                   # PDF Chemistry 中文字体定制
   templates/agent-docs/              # 可独立复制的最小 DITA 文档集
+  examples/review-assistant/         # 已填写内容的教学案例及功能事实表
+  scripts/build_docs.ps1             # Windows 本地预览，支持可选 PDF
+  scripts/check_docs.py              # XML、元数据、ID 和本地引用快速检查
   scripts/prepare_site.py            # 整理目录、样式链接并检查站点本地引用
+  tests/                            # 文档检查与网页链接处理的回归测试
+  CONTRIBUTING.md                   # 贡献流程与验证要求
+  CHANGELOG.md                      # 按日期记录内容变化
   ditaval/customer-release.ditaval   # 对外构建过滤规则
   .github/workflows/docs.yml         # 自动构建 HTML5/PDF 并部署 Pages
 ```
@@ -151,13 +180,44 @@ git push origin main
 
 本仓库配置了 `.github/workflows/docs.yml`，用于实现 Docs-as-Code 流程：
 
-- **CI**：相关文件推送到 `main`/`master`、收到拉取请求或手动运行时，检查主文档和起步模板的 XML，并构建两套 HTML5 验证引用。
+- **CI**：相关文件推送到 `main`/`master`、收到拉取请求或手动运行时，检查主文档、起步模板和完整案例的源文件，执行脚本测试，并构建三套 HTML5 验证引用。
 - **构建**：使用 DITA-OT 4.2.4 生成主文档 HTML5 和中文 PDF，检查 PDF 字体及中文文本；构建产物 `zhiya-guochuan-agent-site` 保留 30 天。
 - **CD**：主分支的推送或手动运行会部署 Pages；拉取请求只构建，不发布。
 
 云端使用开源 DITA-OT HTML5 和 PDF/FOP 转换。本地精排 PDF 使用 Oxygen PDF Chemistry，两者排版可能不同。线上 PDF 入口是 `pdf/zhiya-guochuan-agent.pdf`。
 
 对外构建应用 `ditaval/customer-release.ditaval`，排除 `audience="internal"` 内容。过滤只控制生成结果；公开仓库中的源文件仍可阅读。
+
+## 本地预览与快速检查
+
+Python 3.10 或更新版本即可运行以下检查，无需安装额外 Python 库：
+
+```powershell
+python scripts/check_docs.py
+python -m unittest discover -s tests -v
+```
+
+源文件检查会发现 XML 格式错误、缺失标题或摘要、重复 ID、本地文件和片段断链。它不执行完整 DITA DTD 校验、key 解析或网络检查；发布前仍需 Oxygen 或 DITA-OT 构建。
+
+在 Windows PowerShell 中使用现有 Oxygen/DITA-OT 一次构建主文档和完整案例：
+
+```powershell
+.\scripts\build_docs.ps1
+```
+
+默认结果为 `build/local-site/index.html`，可以直接用浏览器打开。只生成 HTML 时不会插入失效的 PDF 链接。需要 Oxygen Chemistry PDF 时：
+
+```powershell
+.\scripts\build_docs.ps1 -Pdf
+```
+
+自动定位失败时传入实际安装路径：
+
+```powershell
+.\scripts\build_docs.ps1 -DitaPath "C:\Program Files\Oxygen XML Editor 27\frameworks\dita\DITA-OT\bin\dita.bat"
+```
+
+`-OutputDirectory` 可改为 `build/` 内的其他目录。完整案例也可独立在 Oxygen 打开 `examples/review-assistant/agent.ditamap` 发布。脚本不会安装 Oxygen、Java 或 DITA-OT，也不会调用翻译模型。
 
 ## 命令行验证与发布
 
@@ -180,3 +240,9 @@ $dita = Join-Path $oxygenDir 'frameworks\dita\DITA-OT\bin\dita.bat'
 ```
 
 > 注：上述命令需在 `zhiya-guochuan-agent-doc` 目录下运行，并按实际 Oxygen 安装路径调整。发布产物位于 `build/pdf-css-html5/zhiya-guochuan-agent.pdf`。
+
+## 参与和维护
+
+改进前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。可以反馈错字、断链、操作问题，补充新案例或提交修订；[Issues](https://github.com/Wxyzi/zhiyiguochuan/issues/new/choose) 提供相应模板。
+
+近期变更见 [CHANGELOG.md](CHANGELOG.md)。当前重点是让教程、模板和完整案例能够独立阅读、复制与构建，并保持功能描述有依据。

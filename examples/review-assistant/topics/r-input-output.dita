@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="review-assistant-input-output" xml:lang="zh-CN">
+  <title>双语输入与输出示例</title>
+  <shortdesc>用一组自拟材料展示问题表、参考修订稿和人工复核提示应如何写清楚。</shortdesc>
+  <refbody>
+    <section>
+      <title>自拟输入</title>
+      <p>以下内容为教学材料，不对应真实新闻报道。</p>
+      <codeblock>中文原文：某研究团队表示，一款电池样机的测试续航时间提高约20%，目前仍处于实验室测试阶段。
+英文待审稿：Researchers have confirmed that a new battery increases endurance by 20 percent and is ready for commercial use.</codeblock>
+    </section>
+    <section>
+      <title>问题表参考</title>
+      <p>下表由编写者拟写，用于展示审校依据，不是模型实际输出。</p>
+      <simpletable relcolwidth="1.6* 2* 3*">
+        <sthead><stentry>原文信息</stentry><stentry>待审稿表述</stentry><stentry>问题与修订依据</stentry></sthead>
+        <strow><stentry>约20%</stentry><stentry>20 percent</stentry><stentry>近似限定丢失；保留 about 或 approximately。</stentry></strow>
+        <strow><stentry>团队表示</stentry><stentry>have confirmed</stentry><stentry>归因被加强；按原文使用 said，避免增加证实含义。</stentry></strow>
+        <strow><stentry>电池样机，仍处于实验室测试阶段</stentry><stentry>ready for commercial use</stentry><stentry>研发阶段错误；保留 prototype 与 laboratory tests，删除无依据的商业化表述。</stentry></strow>
+      </simpletable>
+    </section>
+    <section>
+      <title>编写者参考修订</title>
+      <codeblock>A research team said that a battery prototype achieved an approximately 20 percent increase in endurance during testing. It is still undergoing laboratory tests.</codeblock>
+      <p>其他完整保留事实、自然且忠实的表达也可接受。示例没有提供电池型号、团队身份、测试条件及商业化时间；实际审校时不能自行补全。</p>
+    </section>
+    <section><title>人工复核与记录</title><p>确认所有数值和阶段表述与原文一致，再保留实际运行配置和输出。此案例不提供评分、提升百分比或组间效果结论。</p></section>
+  </refbody>
+</reference>

@@ -19,7 +19,9 @@ on:
       - 'maps/**'
       - 'topics/**'
       - 'templates/**'
+      - 'examples/**'
       - 'scripts/**'
+      - 'tests/**'
       - 'styles/**'
       - 'ditaval/**'
       - 'README.md'
@@ -30,7 +32,9 @@ on:
       - 'maps/**'
       - 'topics/**'
       - 'templates/**'
+      - 'examples/**'
       - 'scripts/**'
+      - 'tests/**'
       - 'styles/**'
       - 'ditaval/**'
       - 'README.md'
@@ -65,6 +69,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Check document sources and tools
+        run: |
+          python scripts/check_docs.py
+          python -m unittest discover -s tests -v
+
       - name: Install CJK fonts
         run: |
           sudo apt-get update
@@ -79,25 +88,6 @@ jobs:
           unzip -q dita-ot.zip
           cp styles/font-mappings-zh-cn.xml "dita-ot-${DITA_OT_VERSION}/plugins/org.dita.pdf2/cfg/fo/font-mappings.xml"
           echo "$PWD/dita-ot-${DITA_OT_VERSION}/bin" >> "$GITHUB_PATH"
-
-      - name: Check XML well-formedness
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import sys
-          import xml.etree.ElementTree as ET
-
-          failed = False
-          for pattern in ("maps/**/*.ditamap", "topics/**/*.dita", "templates/**/*.ditamap", "templates/**/*.dita"):
-              for file in Path(".").glob(pattern):
-                  try:
-                      ET.parse(file)
-                  except ET.ParseError as exc:
-                      failed = True
-                      print(f"::error file={file}::{exc}")
-          if failed:
-              sys.exit(1)
-          PY
 
       - name: Build starter template
         run: |
@@ -117,6 +107,15 @@ jobs:
             --filter=ditaval/customer-release.ditaval \
             --outer.control=quiet
           python scripts/prepare_site.py site
+
+      - name: Build complete documentation example
+        run: |
+          dita \
+            -i examples/review-assistant/agent.ditamap \
+            -f html5 \
+            -o site/examples/review-assistant \
+            --outer.control=quiet
+          python scripts/prepare_site.py site/examples/review-assistant --check
 
       - name: Build PDF
         run: |
