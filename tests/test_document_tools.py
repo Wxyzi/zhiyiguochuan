@@ -172,6 +172,12 @@ class SiteChromeChecks(unittest.TestCase):
             check(nested, require_pdf=False)
         self.assertIn('data-parent-site href="../../index.html"', (nested / "index.html").read_text(encoding="utf-8"))
 
+    def test_parent_link_is_relative_to_each_page(self):
+        with redirect_stdout(io.StringIO()):
+            prepare(self.root, include_pdf=False, parent=("Main", "../index.html"))
+        page = (self.root / "topics/a.html").read_text(encoding="utf-8")
+        self.assertIn('data-parent-site href="../../index.html"', page)
+
     def test_named_links_and_labels(self):
         self.assertEqual(parse_link("github")[0], "GitHub")
         self.assertEqual(parse_link("../../index.html", default_label="主文档"), ("主文档", "../../index.html"))

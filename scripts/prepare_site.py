@@ -72,7 +72,7 @@ def decorate(root, links=(), parent=None):
         items = []
         if parent:
             label, href = parent
-            items.append(f'<a {PARENT_MARK} href="{escape(href)}">← {escape(label)}</a>')
+            items.append(f'<a {PARENT_MARK} href="{escape(local(href))}">← {escape(label)}</a>')
         for label, href in links:
             items.append(f'<a href="{escape(local(href))}">{escape(label)}</a>')
         header = (
