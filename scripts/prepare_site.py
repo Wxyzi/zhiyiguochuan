@@ -134,9 +134,9 @@ def check(root, require_pdf):
             parsed = urlsplit(value)
             if parsed.scheme or parsed.netloc or not parsed.path or PARENT_MARK in raw:
                 continue
-            if not require_pdf and value == "pdf/zhiya-guochuan-agent.pdf":
-                continue
             target = (page.parent / unquote(parsed.path)).resolve()
+            if not require_pdf and target == root / "pdf" / "zhiya-guochuan-agent.pdf":
+                continue
             if not target.is_relative_to(root) or not target.exists():
                 missing.append(f"{page.relative_to(root)}: {value}")
     if not count:

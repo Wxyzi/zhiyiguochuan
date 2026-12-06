@@ -136,6 +136,14 @@ class SiteChromeChecks(unittest.TestCase):
         self.assertIn('href="https://example.org/repo"', page)
         self.assertTrue((self.root / "site.css").exists())
 
+    def test_pdf_header_link_waits_for_pdf_build(self):
+        with redirect_stdout(io.StringIO()):
+            prepare(self.root)
+            check(self.root, require_pdf=False)
+        self.assertIn('href="../pdf/zhiya-guochuan-agent.pdf"', (self.root / "topics/a.html").read_text(encoding="utf-8"))
+        with self.assertRaisesRegex(SystemExit, "zhiya-guochuan-agent.pdf"):
+            check(self.root, require_pdf=True)
+
     def test_index_has_header_without_sidebar(self):
         self.build()
         index = (self.root / "index.html").read_text(encoding="utf-8")
