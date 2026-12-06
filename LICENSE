@@ -1,0 +1,42 @@
+本仓库采用双许可 / This repository is dual-licensed:
+
+1. 文档内容 / Documentation content
+   maps/, topics/, templates/, examples/, ditaval/ 以及 README、CONTRIBUTING、
+   CHANGELOG 中的文字与图片，采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）。
+   You may share and adapt this material for any purpose, including commercially,
+   provided you give appropriate credit, link to the license, and indicate if
+   changes were made.
+
+   Copyright (c) 2026 Wxyzi
+   License text: https://creativecommons.org/licenses/by/4.0/legalcode
+   Summary:      https://creativecommons.org/licenses/by/4.0/deed.zh-hans
+
+2. 代码与配置 / Code and configuration
+   scripts/, tests/, styles/ 和 .github/ 中的文件采用 MIT 许可证，全文如下。
+
+MIT License
+
+Copyright (c) 2026 Wxyzi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+第三方名称 / Third-party names
+“扣子（Coze）”“Oxygen XML Editor”“DITA-OT”“GitHub”等名称归各自权利人所有，
+本许可不授予任何商标使用权。Product names belong to their respective owners;
+this license grants no trademark rights.

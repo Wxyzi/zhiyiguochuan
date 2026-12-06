@@ -3,6 +3,8 @@
 [在线阅读](https://wxyzi.github.io/zhiyiguochuan/) · [下载 PDF](https://wxyzi.github.io/zhiyiguochuan/pdf/zhiya-guochuan-agent.pdf) · [构建与发布状态](https://github.com/Wxyzi/zhiyiguochuan/actions)
 
 [![文档构建](https://github.com/Wxyzi/zhiyiguochuan/actions/workflows/docs.yml/badge.svg)](https://github.com/Wxyzi/zhiyiguochuan/actions/workflows/docs.yml)
+[![文档许可: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![代码许可: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
 这是“智译国传”中文科技新闻汉译英智能体的 DITA 技术文档项目，也是一套**为自己的智能体编写文档的示例**。你可以学习如何整理功能、写操作步骤、记录知识库与模型配置，并将文档发布成网页和 PDF。
 
@@ -266,6 +268,13 @@ $dita = Join-Path $oxygenDir 'frameworks\dita\DITA-OT\bin\dita.bat'
 改进前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。可以反馈错字、断链、操作问题，补充新案例或提交修订；[Issues](https://github.com/Wxyzi/zhiyiguochuan/issues/new/choose) 提供相应模板。
 
 近期变更见 [CHANGELOG.md](CHANGELOG.md)。当前重点是让教程、模板和完整案例能够独立阅读、复制与构建，并保持功能描述有依据。
+
+## 许可
+
+- **文档内容**（`maps/`、`topics/`、`templates/`、`examples/` 等）采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)：可以复制、改写、商用，需署名并注明修改。
+- **代码与配置**（`scripts/`、`tests/`、`styles/`、`.github/`）采用 MIT 许可证。
+
+详见 [LICENSE](LICENSE)。复用模板写自己的智能体文档时，注明“改编自智译国传智能体技术文档”并附仓库链接即可。
 
 ## English summary
 
