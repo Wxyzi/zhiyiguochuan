@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="t-run-reader-test" xml:lang="zh-CN">
+  <title>组织新用户试读并修订文档</title>
+  <shortdesc>请一位没有参与搭建的读者只看文档完成任务，记录卡住的地方，按问题的严重程度修订，以检验文档能否独立使用。</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>准备一份可以构建的文档、一个可用的智能体入口，以及一段适合练习的输入材料。找一到三位符合目标读者画像、但没有看过配置的同学或同事。</p>
+    </prereq>
+    <context>
+      <p>作者熟悉产品，读自己的文档时会不自觉地补上缺失的步骤。试读的目的不是请读者评价文笔，而是观察读者能否只靠文字完成任务。一次试读通常二三十分钟即可。</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>确定一个具体任务和完成标准。</cmd>
+        <info>
+          <p>任务要和快速开始对应，例如“用文档中的方法翻译这段新闻，并找出译文里需要人工复核的数字”。完成标准要可观察，例如“得到五部分输出，并在事实核对表中指出两处数字”。</p>
+        </info>
+      </step>
+      <step>
+        <cmd>请读者边操作边说出自己的想法，作者只观察、不讲解。</cmd>
+        <info>
+          <p>读者提问时，先回答“请按你从文档中理解的方式继续”。只有读者完全无法继续时才给提示，并记下给提示的位置，这正是文档需要补充的地方。</p>
+        </info>
+      </step>
+      <step>
+        <cmd>按统一格式记录每个问题。</cmd>
+        <info>
+          <simpletable>
+            <sthead><stentry>位置</stentry><stentry>读者的表现</stentry><stentry>原因判断</stentry><stentry>严重程度</stentry></sthead>
+            <strow><stentry>快速开始第 2 步</stentry><stentry>不知道从哪里打开对话界面</stentry><stentry>缺少入口说明</stentry><stentry>阻断</stentry></strow>
+            <strow><stentry>输入输出格式</stentry><stentry>把“目标读者”写在了正文中间</stentry><stentry>没有给出示例位置</stentry><stentry>困扰</stentry></strow>
+            <strow><stentry>常见问题</stentry><stentry>认为“术语表”与“词汇表”是两部分</stentry><stentry>术语不统一</stentry><stentry>轻微</stentry></strow>
+          </simpletable>
+          <p>严重程度分三级：<b>阻断</b>指读者无法继续；<b>困扰</b>指读者能继续但走了弯路或得到错误结果；<b>轻微</b>指措辞、术语或排版问题。上表为自拟示例。</p>
+        </info>
+      </step>
+      <step>
+        <cmd>按严重程度修订，先解决阻断问题。</cmd>
+        <info>
+          <p>阻断问题通常需要补步骤、补前提或补入口。困扰问题通常需要加示例或预期结果。轻微问题统一按<xref href="r-style-guide.dita">写作风格规范</xref>修改。一个问题若来自智能体本身而非文档，记录到产品问题清单，不要在文档中掩盖。</p>
+        </info>
+      </step>
+      <step>
+        <cmd>请另一位读者复测修订后的版本。</cmd>
+        <info>
+          <p>同一位读者已经知道答案，复测结果不可靠。新读者独立完成任务、没有新的阻断问题，即可认为本轮试读通过。</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>得到一份问题记录与修订对照，文档能被目标读者独立使用。</p>
+    </result>
+    <postreq>
+      <p>试读中出现的措辞问题可参考<xref href="r-writing-before-after.dita">常见写法改写对照</xref>。发布前按<xref href="r-quality-checklist.dita">质量检查清单</xref>逐项核对。</p>
+    </postreq>
+  </taskbody>
+</task>

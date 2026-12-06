@@ -106,7 +106,6 @@ jobs:
             -o site \
             --filter=ditaval/customer-release.ditaval \
             --outer.control=quiet
-          python scripts/prepare_site.py site
 
       - name: Build complete documentation example
         run: |
@@ -115,7 +114,10 @@ jobs:
             -f html5 \
             -o site/examples/review-assistant \
             --outer.control=quiet
-          python scripts/prepare_site.py site/examples/review-assistant --check
+          python scripts/prepare_site.py site/examples/review-assistant --no-pdf --parent ../../index.html --link github
+
+      - name: Add site navigation and styles
+        run: python scripts/prepare_site.py site --link case --link github
 
       - name: Build PDF
         run: |

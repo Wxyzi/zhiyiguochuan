@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="r-writing-before-after" xml:lang="zh-CN">
+  <title>智能体文档常见写法改写对照</title>
+  <shortdesc>以改写前后对照的方式，列出智能体文档中常见的宣传化、模糊和无法验证的写法，并给出可以照着操作和核对的改法。</shortdesc>
+  <refbody>
+    <section>
+      <title>怎样使用本表</title>
+      <p>写完初稿后，逐条对照本表检查。改写的共同方向是：说清用户做什么、会看到什么、依据是什么。表中示例均为自拟，不代表智译国传的实际评测结果。</p>
+    </section>
+    <section>
+      <title>功能描述</title>
+      <simpletable>
+        <sthead><stentry>改写前</stentry><stentry>问题</stentry><stentry>改写后</stentry></sthead>
+        <strow><stentry>智能体能精准翻译各类科技新闻。</stentry><stentry>“精准”“各类”无法验证</stentry><stentry>智能体接收中文科技新闻，输出英文译文、标题备选、术语表、事实核对表和人工复核提示。</stentry></strow>
+        <strow><stentry>基于海量语料深度训练。</stentry><stentry>把挂载知识文件说成模型训练</stentry><stentry>智能体挂载了 [数量] 个知识文件，用于术语和体例参考；文件名与版本见知识来源说明。</stentry></strow>
+        <strow><stentry>智能识别用户意图。</stentry><stentry>没有说明具体行为</stentry><stentry>如果用户未说明目标读者，智能体默认面向普通国际读者。</stentry></strow>
+        <strow><stentry>大幅提升翻译效率。</stentry><stentry>缺少数据和比较对象</stentry><stentry>删除；有计时记录时写成“在 5 篇样例中，平均用时从 X 分钟降至 Y 分钟”，并注明测试条件。</stentry></strow>
+      </simpletable>
+    </section>
+    <section>
+      <title>操作步骤</title>
+      <simpletable>
+        <sthead><stentry>改写前</stentry><stentry>问题</stentry><stentry>改写后</stentry></sthead>
+        <strow><stentry>如图所示进行操作。</stentry><stentry>步骤只能依赖截图</stentry><stentry>在对话框中粘贴源文本，然后发送。截图仅用于标出对话框位置。</stentry></strow>
+        <strow><stentry>输入内容并进行相关设置。</stentry><stentry>一步包含多个模糊动作</stentry><stentry>拆成两步：1. 粘贴中文新闻。2. 在同一条消息开头写明目标读者，例如“目标读者：产业分析人员”。</stentry></strow>
+        <strow><stentry>稍等片刻即可得到结果。</stentry><stentry>没有可观察的完成状态</stentry><stentry>回复中出现“人工复核提示”部分，表示本次输出完整。</stentry></strow>
+        <strow><stentry>如有问题请联系管理员。</stentry><stentry>没有给出先行处理方法</stentry><stentry>输出缺少某一部分时，先发送“请补充术语表”；仍缺失时，记录输入和时间，反馈给维护者。</stentry></strow>
+      </simpletable>
+    </section>
+    <section>
+      <title>限制与示例</title>
+      <simpletable>
+        <sthead><stentry>改写前</stentry><stentry>问题</stentry><stentry>改写后</stentry></sthead>
+        <strow><stentry>译文可直接发布。</stentry><stentry>忽略人工复核要求</stentry><stentry>译文需经人工核对数字、引语和机构名称后再发布。</stentry></strow>
+        <strow><stentry>支持联网查证。</stentry><stentry>未确认平台是否开启工具</stentry><stentry>按平台实际设置写明：已开启时说明使用的工具和适用范围；未开启时写“当前配置未开启联网工具，事实核对表仅列出需人工查证的条目”。</stentry></strow>
+        <strow><stentry>示例输出如下。</stentry><stentry>来源不明</stentry><stentry>以下示例来自 2026-12-05 的一次运行，使用提示词 v1.3；再次运行时措辞可能不同，结构应一致。</stentry></strow>
+      </simpletable>
+    </section>
+    <section>
+      <title>自查问题</title>
+      <ul>
+        <li>每个形容词是否都能用一个例子或一条记录来证明？不能就删去或改为具体描述。</li>
+        <li>每一步是否只有一个主要动作，并且写明了完成后看到什么？</li>
+        <li>每个示例是否注明是真实运行、编写者参考还是自拟练习？</li>
+        <li>限制和人工复核要求是否写在读者操作之前，而不是藏在文末？</li>
+      </ul>
+    </section>
+  </refbody>
+</reference>

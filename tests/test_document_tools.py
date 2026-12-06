@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from check_docs import inspect
-from prepare_site import check, prepare
+from prepare_site import check, parse_link, prepare
 
 
 class SourceChecks(unittest.TestCase):
@@ -97,6 +97,79 @@ class SiteChecks(unittest.TestCase):
         (self.root / "topics/example.html").write_text('<a href="../../outside.html">Link</a>')
         with self.assertRaisesRegex(SystemExit, "outside.html"):
             check(self.root, require_pdf=True)
+
+
+class SiteChromeChecks(unittest.TestCase):
+    """The header, sidebar and stylesheet that prepare_site adds to DITA-OT pages."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+        (self.root / "topics").mkdir()
+        (self.root / "commonltr.css").write_text("body {}", encoding="utf-8")
+        (self.root / "index.html").write_text(
+            '<html><head><title>Docs</title></head><body id="map"><h1>Docs</h1>'
+            '<nav><ul class="map"><li><a href="../topics/a.html">A</a></li>'
+            '<li><a href="../topics/b.html">B</a></li></ul></nav></body></html>',
+            encoding="utf-8",
+        )
+        for name in ("a", "b"):
+            (self.root / f"topics/{name}.html").write_text(
+                f'<html><head><link rel="stylesheet" href="../commonltr.css"></head>'
+                f'<body id="{name}"><main><h1>{name}</h1></main></body></html>',
+                encoding="utf-8",
+            )
+
+    def build(self, **options):
+        with redirect_stdout(io.StringIO()):
+            prepare(self.root, include_pdf=False, **options)
+            check(self.root, require_pdf=False)
+
+    def test_topic_gets_header_sidebar_and_current_marker(self):
+        self.build(links=[("GitHub", "https://example.org/repo")])
+        page = (self.root / "topics/a.html").read_text(encoding="utf-8")
+        self.assertIn('href="../index.html">Docs</a>', page)
+        self.assertIn('href="../topics/a.html" aria-current="page"', page)
+        self.assertIn('href="../topics/b.html">B', page)
+        self.assertIn('href="../site.css"', page)
+        self.assertIn('href="https://example.org/repo"', page)
+        self.assertTrue((self.root / "site.css").exists())
+
+    def test_index_has_header_without_sidebar(self):
+        self.build()
+        index = (self.root / "index.html").read_text(encoding="utf-8")
+        self.assertIn("site-header", index)
+        self.assertNotIn("site-toc", index)
+        self.assertIn('href="topics/a.html"', index)
+
+    def test_running_twice_does_not_duplicate_chrome(self):
+        self.build()
+        self.build()
+        page = (self.root / "topics/a.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count("site-header"), 1)
+        self.assertEqual(page.count("site.css"), 1)
+
+    def test_nested_site_is_left_for_its_own_run(self):
+        nested = self.root / "examples/demo"
+        nested.mkdir(parents=True)
+        (nested / "index.html").write_text(
+            "<html><head><title>Demo</title></head><body><nav><ul></ul></nav></body></html>",
+            encoding="utf-8",
+        )
+        self.build()
+        self.assertNotIn("site-header", (nested / "index.html").read_text(encoding="utf-8"))
+        with redirect_stdout(io.StringIO()):
+            prepare(nested, include_pdf=False, parent=("Main", "../../index.html"))
+            check(nested, require_pdf=False)
+        self.assertIn('data-parent-site href="../../index.html"', (nested / "index.html").read_text(encoding="utf-8"))
+
+    def test_named_links_and_labels(self):
+        self.assertEqual(parse_link("github")[0], "GitHub")
+        self.assertEqual(parse_link("../../index.html", default_label="主文档"), ("主文档", "../../index.html"))
+        self.assertEqual(parse_link("Home=../index.html"), ("Home", "../index.html"))
+        with self.assertRaises(SystemExit):
+            parse_link("unknown")
 
 
 if __name__ == "__main__":

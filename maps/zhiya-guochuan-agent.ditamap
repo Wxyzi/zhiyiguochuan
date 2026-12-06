@@ -7,7 +7,7 @@
     <author>资料开发团队</author>
     <critdates>
       <created date="2026-06-04"/>
-      <revised modified="2026-12-03"/>
+      <revised modified="2026-12-05"/>
     </critdates>
   </topicmeta>
 
@@ -34,6 +34,9 @@
     <topicref href="../topics/t-write-agent-documentation.dita" type="task"/>
     <topicref href="../topics/r-agent-documentation-template.dita" type="reference"/>
     <topicref href="../topics/t-adapt-documentation-example.dita" type="task"/>
+    <topicref href="../topics/r-writing-before-after.dita" type="reference"/>
+    <topicref href="../topics/t-run-reader-test.dita" type="task"/>
+    <topicref href="../topics/t-maintain-docs-after-updates.dita" type="task"/>
     <topicref href="../topics/r-authoring-faq.dita" type="reference"/>
   </topichead>
 
@@ -127,6 +130,19 @@
       </relcell>
       <relcell>
         <topicref href="../topics/r-style-guide.dita"/>
+        <topicref href="../topics/r-quality-checklist.dita"/>
+      </relcell>
+    </relrow>
+    <relrow>
+      <relcell>
+        <topicref href="../topics/c-documentation-model.dita"/>
+      </relcell>
+      <relcell>
+        <topicref href="../topics/t-run-reader-test.dita"/>
+        <topicref href="../topics/t-maintain-docs-after-updates.dita"/>
+      </relcell>
+      <relcell>
+        <topicref href="../topics/r-writing-before-after.dita"/>
         <topicref href="../topics/r-quality-checklist.dita"/>
       </relcell>
     </relrow>

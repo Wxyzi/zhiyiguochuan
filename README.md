@@ -8,6 +8,18 @@
 
 智能体在扣子平台运行；Oxygen 编辑本地文档；Git 保存版本；GitHub Actions 构建文档；GitHub Pages 展示构建结果。更新本仓库不会自动修改扣子中的提示词、知识库或模型设置。
 
+[![在线文档预览：左侧为目录，右侧为“从零为自己的智能体编写技术文档”](.github/assets/site-preview.png)](https://wxyzi.github.io/zhiyiguochuan/topics/t-write-agent-documentation.html)
+
+## 这个仓库能帮你做什么
+
+| 你想要的 | 仓库里现成的东西 |
+| --- | --- |
+| 看一份完整的智能体技术文档长什么样 | 智译国传主文档：概念 → 任务 → 参考，共 26 篇主题 |
+| 学会自己写 | 写作教程、章节模板、改写对照、试读方法、版本维护方法 |
+| 直接开写 | `templates/agent-docs/` 四篇空白模板，复制即可用 |
+| 对照参考答案 | “译文审校助手”完整案例，附功能事实表 |
+| 自动发布成网站和 PDF | GitHub Actions + Pages 工作流、本地一键预览脚本 |
+
 ## 我应该从哪里开始
 
 | 你的目标 | 阅读入口 |
@@ -18,6 +30,9 @@
 | 直接创建自己的 DITA 文档集 | [最小示例地图](templates/agent-docs/agent.ditamap) |
 | 对照已经写好的完整案例学习 | [科技新闻译文审校助手](examples/review-assistant/README.md) · [在线阅读](https://wxyzi.github.io/zhiyiguochuan/examples/review-assistant/) |
 | 把案例迁移到自己的智能体 | [案例改写步骤](topics/t-adapt-documentation-example.dita) |
+| 把“精准”“智能”等空话改成可核对的描述 | [常见写法改写对照](topics/r-writing-before-after.dita) · [在线阅读](https://wxyzi.github.io/zhiyiguochuan/topics/r-writing-before-after.html) |
+| 请同学试读，检验文档能否独立使用 | [组织新用户试读](topics/t-run-reader-test.dita) · [在线阅读](https://wxyzi.github.io/zhiyiguochuan/topics/t-run-reader-test.html) |
+| 改了提示词或模型后更新文档、写版本说明 | [更新后的文档维护](topics/t-maintain-docs-after-updates.dita) · [在线阅读](https://wxyzi.github.io/zhiyiguochuan/topics/t-maintain-docs-after-updates.html) |
 | 解答提示词、模型、知识库与文档的区别 | [写作常见问答](topics/r-authoring-faq.dita) |
 | 在 Oxygen 中修改并检查文档 | [编辑、验证和发布](topics/t-author-and-validate-in-oxygen.dita) |
 | 把修改同步到 GitHub 和 Pages | [同步与发布步骤](topics/t-sync-github-pages.dita) |
@@ -26,8 +41,9 @@ GitHub 上的 `.dita` 文件是 XML 源文件，排版后的阅读版本请从�
 
 ## 建议学习路线
 
-- **第一次接触智能体文档**：写作教程 → 完整案例 → 四篇空白模板 → 新用户试读。
+- **第一次接触智能体文档**：写作教程 → 完整案例 → 四篇空白模板 → 改写对照自查 → 新用户试读。
 - **已有自己的智能体**：整理配置与运行依据 → 对照章节模板填写 → 按案例改写步骤补充示例与问题处理。
+- **智能体已经上线**：每次改配置后按“更新后的文档维护”修订主题并写版本说明。
 - **维护现有仓库**：运行源文件检查 → 本地预览 → 提交推送 → 核对 Actions 与 Pages。
 
 ## 完整案例：从功能事实表到四篇主题
@@ -84,6 +100,9 @@ zhiya-guochuan-agent-doc/
     t-author-and-validate-in-oxygen.dita  # 维护者说明：在 Oxygen 中编辑、验证和发布
     t-write-agent-documentation.dita     # 从零为自己的智能体写文档
     r-agent-documentation-template.dita  # 章节结构和填写模板
+    r-writing-before-after.dita          # 常见写法改写前后对照
+    t-run-reader-test.dita               # 组织新用户试读并修订
+    t-maintain-docs-after-updates.dita   # 配置更新后的文档维护与版本说明
     t-sync-github-pages.dita             # 本地编辑后的同步与发布
     r-input-output-formats.dita     # 输入和输出格式
     r-configuration-reference.dita  # 配置项参考
@@ -98,12 +117,13 @@ zhiya-guochuan-agent-doc/
       workflow-six-steps.svg        # 六步工作流图
       output-five-parts.svg         # 五部分输出结构图
   styles/
+    site.css                        # 网页版样式：顶栏、侧边目录、表格与提示框
     zh-cn-pdf.css                   # PDF Chemistry 中文字体定制
   templates/agent-docs/              # 可独立复制的最小 DITA 文档集
   examples/review-assistant/         # 已填写内容的教学案例及功能事实表
   scripts/build_docs.ps1             # Windows 本地预览，支持可选 PDF
   scripts/check_docs.py              # XML、元数据、ID 和本地引用快速检查
-  scripts/prepare_site.py            # 整理目录、样式链接并检查站点本地引用
+  scripts/prepare_site.py            # 整理链接，加入顶栏、侧边目录和样式，并检查站点本地引用
   tests/                            # 文档检查与网页链接处理的回归测试
   CONTRIBUTING.md                   # 贡献流程与验证要求
   CHANGELOG.md                      # 按日期记录内容变化
@@ -246,3 +266,14 @@ $dita = Join-Path $oxygenDir 'frameworks\dita\DITA-OT\bin\dita.bat'
 改进前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。可以反馈错字、断链、操作问题，补充新案例或提交修订；[Issues](https://github.com/Wxyzi/zhiyiguochuan/issues/new/choose) 提供相应模板。
 
 近期变更见 [CHANGELOG.md](CHANGELOG.md)。当前重点是让教程、模板和完整案例能够独立阅读、复制与构建，并保持功能描述有依据。
+
+## English summary
+
+This repository is the DITA source for the user documentation of **Zhiyi Guochuan**, a Coze-based agent that translates Chinese science and technology news into English. It also works as a **hands-on kit for documenting your own AI agent**:
+
+- a complete concept / task / reference documentation set ([read online](https://wxyzi.github.io/zhiyiguochuan/));
+- tutorials on writing agent docs, before-and-after rewriting patterns, reader testing, and keeping docs in step with prompt or model changes;
+- a copy-ready starter template (`templates/agent-docs/`) and a fully worked example (`examples/review-assistant/`);
+- a GitHub Actions pipeline that validates the sources, builds HTML5 and a Chinese PDF with DITA-OT, and deploys to GitHub Pages.
+
+The content is written in Simplified Chinese. Run `python scripts/check_docs.py` and `python -m unittest discover -s tests` for quick checks, or `scripts/build_docs.ps1` for a local preview with Oxygen's DITA-OT.

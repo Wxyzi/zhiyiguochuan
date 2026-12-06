@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="t-maintain-docs-after-updates" xml:lang="zh-CN">
+  <title>智能体更新后同步维护文档与版本说明</title>
+  <shortdesc>修改提示词、模型、知识库或工作流后，找出受影响的主题，修订内容并写一条版本说明，让读者知道哪些行为发生了变化。</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>准备本次修改前后的配置记录：提示词版本、模型名称、知识文件清单和工作流设置。另准备至少一次修改后的实际运行输入与输出。</p>
+    </prereq>
+    <context>
+      <p>智能体的行为由平台配置决定，文档只是对配置和运行结果的说明。配置改了而文档没改，读者会按旧步骤操作，得到与文档不符的结果。每次更新配置都应走一遍下面的步骤，哪怕只改了一句提示词。</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>列出本次修改，并标明每项修改影响的对象。</cmd>
+        <info>
+          <simpletable>
+            <sthead><stentry>修改类型</stentry><stentry>可能影响的主题</stentry></sthead>
+            <strow><stentry>提示词中的输出结构或规则</stentry><stentry>输入输出格式、回复规则、快速开始中的预期结果</stentry></strow>
+            <strow><stentry>更换模型或调整参数</stentry><stentry>配置参考、限制说明、示例输出</stentry></strow>
+            <strow><stentry>增删知识文件</stentry><stentry>概述中的能力范围、知识来源说明、常见问题</stentry></strow>
+            <strow><stentry>新增或删除工作流节点</stentry><stentry>工作流模型、操作步骤、错误处理</stentry></strow>
+            <strow><stentry>入口、权限或界面名称变化</stentry><stentry>快速开始、前提条件、截图</stentry></strow>
+          </simpletable>
+        </info>
+        <stepresult><p>得到一张“修改项 → 受影响主题”的对照清单。</p></stepresult>
+      </step>
+      <step>
+        <cmd>用修改后的智能体重新运行快速开始。</cmd>
+        <info>
+          <p>按文档原有步骤逐步操作，记下与文档描述不一致的地方：按钮名称、输出部分的数量和顺序、提示语、耗时和限制。只修订实际观察到的差异，不凭印象改写。</p>
+        </info>
+      </step>
+      <step>
+        <cmd>修订受影响的主题，并更新示例来源。</cmd>
+        <info>
+          <p>先改任务主题中的步骤和预期结果，再改参考主题中的格式与参数，最后改概述。示例输出若来自新一次运行，同步更新运行日期和配置版本；沿用旧示例时说明其适用版本。</p>
+          <p>使用 <xmlelement>keyword</xmlelement> 或 key 管理的产品名、版本号，只需改 <filepath>keys.ditamap</filepath> 一处。</p>
+        </info>
+      </step>
+      <step>
+        <cmd>写一条版本说明。</cmd>
+        <info>
+          <p>版本说明面向读者，回答“我需要改变什么做法”。按下表组织，每条一句话，说明变化和对读者的影响：</p>
+          <simpletable>
+            <sthead><stentry>栏目</stentry><stentry>写法</stentry><stentry>示例（自拟）</stentry></sthead>
+            <strow><stentry>版本与日期</stentry><stentry>与平台配置版本对应</stentry><stentry>v1.3 · 2026-12-05</stentry></strow>
+            <strow><stentry>新增</stentry><stentry>新能力及使用入口</stentry><stentry>输出新增“标题备选”部分，位于译文之后。</stentry></strow>
+            <strow><stentry>变更</stentry><stentry>旧做法 → 新做法</stentry><stentry>目标读者改为在首条消息中说明，不再单独询问。</stentry></strow>
+            <strow><stentry>移除</stentry><stentry>不再提供的功能及替代方式</stentry><stentry>不再输出逐句对照表，请使用术语表核对关键词。</stentry></strow>
+            <strow><stentry>已知限制</stentry><stentry>尚未解决的问题及临时处理</stentry><stentry>超过 2000 字的输入可能被截断，请分段提交。</stentry></strow>
+          </simpletable>
+          <p>不要只写“优化了提示词”“提升了翻译质量”。读者无法据此判断要不要改变操作；质量提升需要评测数据支持。</p>
+        </info>
+      </step>
+      <step>
+        <cmd>运行检查、构建预览，然后提交。</cmd>
+        <info>
+          <p>运行 <codeph>python scripts/check_docs.py</codeph>，在 Oxygen 中验证地图并预览网页。提交说明写清修改范围，例如 <codeph>docs: update output format for v1.3</codeph>；推送后确认 Pages 已部署对应提交。</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>文档描述与当前配置一致，读者通过版本说明就能知道需要调整哪些做法。</p>
+    </result>
+    <postreq>
+      <p>需要请他人检验修订后的文档时，参见<xref href="t-run-reader-test.dita">组织新用户试读并修订文档</xref>。发布步骤见<xref href="t-sync-github-pages.dita">同步与发布步骤</xref>。</p>
+    </postreq>
+  </taskbody>
+</task>

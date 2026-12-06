@@ -62,7 +62,11 @@ try {
         '-i', 'examples/review-assistant/agent.ditamap', '-f', 'html5', '-o', $exampleOutput,
         '--outer.control=quiet'
     )
-    Invoke-Checked $python @('scripts/prepare_site.py', $exampleOutput, '--check')
+    Invoke-Checked $python @(
+        'scripts/prepare_site.py', $exampleOutput, '--no-pdf',
+        '--parent', '../../index.html', '--link', 'github'
+    )
+    $siteLinks = @('--link', 'case', '--link', 'github')
     if ($Pdf) {
         Invoke-Checked $DitaPath @(
             '-i', 'maps/zhiya-guochuan-agent.ditamap', '-f', 'pdf-css-html5',
@@ -70,9 +74,9 @@ try {
             "--args.css=$(Join-Path $repoDir 'styles/zh-cn-pdf.css')",
             '--filter=ditaval/customer-release.ditaval', '--outer.control=quiet'
         )
-        Invoke-Checked $python @('scripts/prepare_site.py', $outputPath)
+        Invoke-Checked $python (@('scripts/prepare_site.py', $outputPath) + $siteLinks)
     } else {
-        Invoke-Checked $python @('scripts/prepare_site.py', $outputPath, '--no-pdf')
+        Invoke-Checked $python (@('scripts/prepare_site.py', $outputPath, '--no-pdf') + $siteLinks)
     }
     Invoke-Checked $python @('scripts/prepare_site.py', $outputPath, '--check')
     Write-Host "Open: $(Join-Path $outputPath 'index.html')"

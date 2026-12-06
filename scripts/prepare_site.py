@@ -5,7 +5,13 @@ from html import escape
 from html.parser import HTMLParser
 import os
 from pathlib import Path
+import re
+import shutil
 from urllib.parse import unquote, urlsplit
+
+CHROME_MARK = "data-site-chrome"
+PARENT_MARK = "data-parent-site"
+STYLE_SOURCE = Path(__file__).resolve().parent.parent / "styles" / "site.css"
 
 
 class References(HTMLParser):
@@ -20,8 +26,78 @@ class References(HTMLParser):
             self.items.append((tag, attr_name, value, self.get_starttag_text()))
 
 
-def prepare(root, include_pdf=True):
-    for page in root.rglob("*.html"):
+def site_pages(root):
+    """Return pages of this site, leaving nested sites (subfolders with index.html) alone."""
+    nested = [p.parent for p in root.rglob("index.html") if p.parent != root]
+    return [
+        page for page in root.rglob("*.html")
+        if not any(page.is_relative_to(folder) for folder in nested)
+    ]
+
+
+def relative_prefix(root, page):
+    prefix = os.path.relpath(root, page.parent).replace(os.sep, "/")
+    return "" if prefix == "." else prefix + "/"
+
+
+def extract_toc(root):
+    """Copy the table of contents that DITA-OT writes into index.html."""
+    content = (root / "index.html").read_text(encoding="utf-8")
+    match = re.search(r"<nav>(.*?)</nav>", content, re.S)
+    return match.group(1).strip() if match else ""
+
+
+def page_title(root):
+    content = (root / "index.html").read_text(encoding="utf-8")
+    match = re.search(r"<title>(.*?)</title>", content, re.S)
+    return match.group(1).strip() if match else "文档"
+
+
+def decorate(root, links=(), parent=None):
+    """Add a site header, a sidebar table of contents and the site stylesheet."""
+    if STYLE_SOURCE.exists():
+        shutil.copyfile(STYLE_SOURCE, root / "site.css")
+    title = escape(page_title(root))
+    toc = extract_toc(root)
+    for page in site_pages(root):
+        content = page.read_text(encoding="utf-8")
+        if CHROME_MARK in content or "<body" not in content:
+            continue
+        prefix = relative_prefix(root, page)
+        current = page.relative_to(root).as_posix()
+
+        def local(href):
+            return href if urlsplit(href).scheme or href.startswith("#") else prefix + href
+
+        items = []
+        if parent:
+            label, href = parent
+            items.append(f'<a {PARENT_MARK} href="{escape(href)}">← {escape(label)}</a>')
+        for label, href in links:
+            items.append(f'<a href="{escape(local(href))}">{escape(label)}</a>')
+        header = (
+            f'<header class="site-header" {CHROME_MARK}>'
+            f'<a class="site-brand" href="{prefix}index.html">{title}</a>'
+            f'<nav class="site-links" aria-label="站点链接">{"".join(items)}</nav></header>'
+        )
+        sidebar = ""
+        if page != root / "index.html" and toc:
+            def relink(match):
+                href = match.group(1)
+                marker = ' aria-current="page"' if href == current else ""
+                return f'href="{local(href)}"{marker}'
+            linked = re.sub(r'href="([^"#:]+)"', relink, toc)
+            sidebar = f'<nav class="site-toc" aria-label="文档目录"><p class="site-toc-title">目录</p>{linked}</nav>'
+        if STYLE_SOURCE.exists():
+            content = content.replace(
+                "</head>", f'<link rel="stylesheet" type="text/css" href="{prefix}site.css"></head>', 1
+            )
+        content = re.sub(r"(<body\b[^>]*>)", lambda m: m.group(1) + header + sidebar, content, count=1)
+        page.write_text(content, encoding="utf-8")
+
+
+def prepare(root, include_pdf=True, links=(), parent=None):
+    for page in site_pages(root):
         content = page.read_text(encoding="utf-8")
         parser = References()
         parser.feed(content)
@@ -41,6 +117,10 @@ def prepare(root, include_pdf=True):
             link = '<p class="shortdesc"><a href="pdf/zhiya-guochuan-agent.pdf">查看 PDF 版本</a></p>'
             content = content.replace("</h1>", "</h1>\n" + link, 1)
         page.write_text(content, encoding="utf-8")
+    header_links = list(links)
+    if include_pdf:
+        header_links.insert(0, ("PDF 版本", "pdf/zhiya-guochuan-agent.pdf"))
+    decorate(root, header_links, parent)
 
 
 def check(root, require_pdf):
@@ -50,9 +130,9 @@ def check(root, require_pdf):
         count += 1
         parser = References()
         parser.feed(page.read_text(encoding="utf-8"))
-        for _, _, value, _ in parser.items:
+        for _, _, value, raw in parser.items:
             parsed = urlsplit(value)
-            if parsed.scheme or parsed.netloc or not parsed.path:
+            if parsed.scheme or parsed.netloc or not parsed.path or PARENT_MARK in raw:
                 continue
             if not require_pdf and value == "pdf/zhiya-guochuan-agent.pdf":
                 continue
@@ -66,15 +146,38 @@ def check(root, require_pdf):
     print(f"Checked local links in {count} HTML files.")
 
 
+NAMED_LINKS = {
+    "case": ("完整案例", "examples/review-assistant/index.html"),
+    "github": ("GitHub", "https://github.com/Wxyzi/zhiyiguochuan"),
+}
+
+
+def parse_link(value, default_label=None):
+    """Accept LABEL=HREF, a short name from NAMED_LINKS, or a bare HREF with a default label."""
+    if value in NAMED_LINKS:
+        return NAMED_LINKS[value]
+    if "=" in value:
+        return tuple(value.split("=", 1))
+    if default_label:
+        return default_label, value
+    raise SystemExit(f"Unknown link: {value}. Use LABEL=HREF or one of {', '.join(NAMED_LINKS)}.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path)
     parser.add_argument("--check", action="store_true", help="Check existing output, including the PDF link.")
     parser.add_argument("--no-pdf", action="store_true", help="Prepare an HTML-only site without adding a PDF link.")
+    parser.add_argument("--link", action="append", default=[], metavar="LABEL=HREF",
+                        help="Add a header link; local paths are relative to the site root.")
+    parser.add_argument("--parent", metavar="LABEL=HREF",
+                        help="Link back to an enclosing site; the target lies outside this output.")
     args = parser.parse_args()
     root = args.site.resolve()
+    links = [parse_link(item) for item in args.link]
+    parent = parse_link(args.parent, default_label="主文档") if args.parent else None
     if not args.check:
-        prepare(root, include_pdf=not args.no_pdf)
+        prepare(root, include_pdf=not args.no_pdf, links=links, parent=parent)
     check(root, require_pdf=args.check)
 
 
