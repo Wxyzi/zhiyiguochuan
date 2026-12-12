@@ -1,14 +1,67 @@
 "use strict";
 
+// One worker per configured tab. The editor exchanges only explicit jobs and their results.
+function directTransport(expired) {
+  let worker, idleTimer;
+  let sequence = 0;
+  function clear() {
+    clearTimeout(idleTimer);
+    worker?.terminate();
+    worker = null;
+  }
+  return function post(route, body, {signal} = {}) {
+    if (route === "disconnect") {
+      clear();
+      return Promise.resolve({status: 200, value: {ok: true}});
+    }
+    return new Promise((resolve, reject) => {
+      if (route === "configure") {
+        clear();
+        worker = new Worker("direct.worker.js");
+      }
+      if (!worker) {
+        resolve({status: 401, value: {error: "直连已断开，请重新配置。"}});
+        return;
+      }
+      const id = ++sequence;
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        clear();
+        expired();
+      }, 15 * 60 * 1000);
+      const abort = () => {
+        if (route === "configure") clear();
+        else worker?.postMessage({id, route: "cancel"});
+        reject(new Error("Cancelled"));
+      };
+      signal.addEventListener("abort", abort, {once: true});
+      worker.onerror = event => {
+        event.preventDefault();
+        signal.removeEventListener("abort", abort);
+        clear();
+        resolve({status: 401, value: {error: "无法启动网页直连。请刷新页面或改用本机版。"}});
+      };
+      worker.onmessage = ({data}) => {
+        if (data.id !== id) return;
+        signal.removeEventListener("abort", abort);
+        if (data.status === 401 || (route === "configure" && data.status !== 200)) clear();
+        resolve(data);
+      };
+      worker.postMessage({id, route, body});
+    });
+  };
+}
+
 function installAssistant(editor) {
   const $ = id => document.getElementById(id);
   const dialog = $("assistant");
   const D = AgentDocs;
   const local = location.protocol === "http:" && location.hostname === "127.0.0.1" &&
     document.querySelector('meta[name="studio-local"]');
+  const web = location.protocol === "https:" && window.top === window && window.Worker &&
+    document.querySelector('meta[name="studio-direct"]');
   $("aiOpen").onclick = () => dialog.showModal();
-  // Neither Pages nor a standalone file initializes the API client or secret input.
-  if (!local) return;
+  if (!local && !web) return;
 
   $("aiLocal").hidden = false;
   $("aiGuide").hidden = true;
@@ -21,7 +74,7 @@ function installAssistant(editor) {
   };
   const names = {zh: "中文", en: "英文"};
   const opposite = lang => lang === "zh" ? "en" : "zh";
-  const session = Array.from(crypto.getRandomValues(new Uint8Array(32)), x => x.toString(16).padStart(2, "0")).join("");
+  const session = local && Array.from(crypto.getRandomValues(new Uint8Array(32)), x => x.toString(16).padStart(2, "0")).join("");
   let connection, pending, result, undo, analysis;
   let task = "analyze";
   const say = text => $("aiNotice").textContent = text;
@@ -29,12 +82,36 @@ function installAssistant(editor) {
   const prompt = $("aiPrompt");
   const language = $("aiLang");
 
-  function post(route, body, options = {}) {
-    return fetch("/api/" + route, {
+  async function localPost(route, body, options = {}) {
+    const response = await fetch("/api/" + route, {
       method: "POST", mode: "same-origin", redirect: "error", cache: "no-store",
       headers: {"Content-Type": "application/json", "X-Studio-Session": session},
       body: JSON.stringify(body), ...options
     });
+    return {status: response.status, value: await response.json()};
+  }
+  const post = web ? directTransport(() => {
+    displayConnection(null);
+    say("闲置 15 分钟，网页直连已断开。");
+  }) : localPost;
+
+  if (web) {
+    show("aiLocalInfo", false);
+    for (const id of ["aiDirectIntro", "aiDirectState", "aiWebInfo"]) show(id, true);
+    $("aiKey").placeholder = "短期访问令牌，不含 Bearer 前缀";
+    $("aiConnect").textContent = "启用网页直连";
+    $("aiUrl").oninput = () => {
+      $("aiTrust").checked = false;
+      $("aiConnect").disabled = true;
+      let host;
+      try {
+        const url = new URL($("aiUrl").value);
+        if (url.protocol === "https:" && !url.username && !url.password) host = url.host;
+      } catch { /* Still typing. */ }
+      $("aiHost").textContent = host || "所填 HTTPS 服务地址";
+    };
+    $("aiTrust").onchange = () => $("aiConnect").disabled = !$("aiTrust").checked;
+    $("aiUrl").oninput();
   }
   function displayConnection(config) {
     connection = config;
@@ -44,6 +121,7 @@ function installAssistant(editor) {
     $("aiEndpoint").textContent = config?.endpoint || "";
     $("aiOpen").classList.toggle("configured", !!config);
     $("aiKey").value = "";
+    if (web) $("aiUrl").oninput();
     $("aiOpen").title = config ? "已配置：" + config.model : "配置自己的 API";
   }
   function waiting(on) {
@@ -60,17 +138,16 @@ function installAssistant(editor) {
     waiting(true);
     say("");
     try {
-      const response = await post(route, body, {signal: controller.signal});
-      const value = await response.json();
+      const {status, value} = await post(route, body, {signal: controller.signal});
       if (controller !== pending) return;
-      if (!response.ok) {
-        if (response.status === 401) displayConnection(null);
+      if (status !== 200) {
+        if (status === 401) displayConnection(null);
         say(value.error || "请求失败，草稿未修改。");
       } else {
         onSuccess(value);
       }
     } catch {
-      if (controller === pending) say("请求超时或本机服务不可用。请确认是否已计费，再决定是否重试。");
+      if (controller === pending) say("请求超时或服务不可用。请确认是否已计费，再决定是否重试。");
     } finally {
       clearTimeout(timer);
       if (controller === pending) {
@@ -89,6 +166,7 @@ function installAssistant(editor) {
   }
   $("aiCancel").onclick = stop;
   $("aiConnect").onclick = () => {
+    if (web && !$("aiTrust").checked) return;
     const config = {url: $("aiUrl").value.trim(), model: $("aiModel").value.trim(), key: $("aiKey").value.trim()};
     $("aiKey").value = "";
     request("configure", config, value => {
@@ -103,9 +181,10 @@ function installAssistant(editor) {
   $("aiOff").onclick = () => request("disconnect", {}, () => {
     displayConnection(null);
     resetResult();
-    say("已清除本机服务中的密钥。");
+    say(web ? "已断开网页直连并清除令牌。" : "已清除本机服务中的密钥。");
   });
   window.addEventListener("pagehide", () => {
+    stop();
     if (connection) post("disconnect", {}, {keepalive: true}).catch(() => {});
     displayConnection(null);
   });
@@ -178,6 +257,7 @@ function installAssistant(editor) {
   dialog.onclose = () => {
     stop();
     $("aiKey").value = "";
+    if (web) $("aiUrl").oninput();
     prompt.value = "";
     analysis = null;
     resetResult();

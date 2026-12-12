@@ -1,10 +1,24 @@
 # 文档工坊：接入自己的 API
 
-**默认不用 AI。** 只想填模板、按栏目提取提示词或导出 Word、Markdown、PDF、DITA，可以直接使用[网页版](https://wxyzi.github.io/zhiyiguochuan/studio/)或[免费离线包](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio.zip)。它们没有密钥输入框，不调用模型。
+**不下载、不安装 Python，直接使用[网页版](https://wxyzi.github.io/zhiyiguochuan/studio/)。** 默认不用 AI，编辑和导出不调用模型。[免费离线包](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio.zip)不启用网页直连。工坊不提供模型额度，第三方服务可能收取费用。
 
-需要模型分析、自动撰写或中英互译时，请使用[AI 本机版](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio-ai.zip)。它也保留所有离线功能。项目不提供模型额度，第三方服务可能收取费用。
+## 1. 网页直连
 
-## 1. 打开本机工坊
+1. 在浏览器中单独打开[工坊](https://wxyzi.github.io/zhiyiguochuan/studio/)，点「AI 助手」。如果在应用内嵌页面看不到表单，请在新标签页中打开。
+2. 确认服务商允许在浏览器使用 API，并提供适合网页的短期、限额、可撤销令牌。填写 HTTPS 接口地址、模型 ID 和令牌。核对显示的接收域名，勾选确认，再点「启用网页直连」。这一步不会请求模型。
+3. 查看完整目标地址，选择「测试连接」并确认。测试可能计费。连接成功后按下文第 3 节操作。使用结束请点「断开」。
+
+**浏览器不能保密长期密钥。** 页面脚本、有权限的浏览器扩展和开发者工具可能接触令牌。请勿把长期密钥、共享组织密钥或高额度凭据填入网页。服务商禁止客户端使用密钥或不支持短期凭据时，请使用本机版或自己信任的后端。不要把密钥交给公共跨域代理。参见[密钥安全建议](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety)。
+
+### 接口需要支持跨域
+
+网页直接向用户选择的服务商发送请求，不经项目维护者的服务器。接口需要允许来自 `https://wxyzi.github.io` 的跨域请求（来源不含项目路径），支持 OPTIONS 预检和 POST，允许 `Authorization`、`Content-Type` 请求头，并在实际响应上返回允许该来源的 CORS 头。自托管时换成自己网站的来源。来源授权不能替代接口鉴权。[MDN：CORS 跨域请求](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
+
+网页直连使用独立 Web Worker 处理请求。令牌不写入工坊草稿、localStorage、sessionStorage、导出文件或分享链接。断开、刷新、关闭页面或闲置 15 分钟会结束配置。**关闭弹窗不等于断开**。清除本地配置也不会撤销服务商签发的令牌。
+
+### 备选：AI 本机版
+
+服务商不允许网页跨域时，可以使用 [AI 本机版](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio-ai.zip)。网页直连用户可以跳过本节。
 
 1. 准备 Python 3.10 或更新版本。下载并完整解压 AI 本机版。无需安装其他 Python 包。
 2. 在解压后的文件夹打开终端，按下表选择**一条**命令。Windows 可在文件夹地址栏输入 `powershell` 并回车。
@@ -28,7 +42,7 @@
 | 模型 ID | 填服务商控制台或本机模型列表中的精确 ID，选择能处理 system 消息并返回 JSON 文本的模型。 |
 | API Key | 只填密钥本身，不加 `Bearer` 前缀。只有本机服务允许留空。不要把密钥放在网址、提示词、Issue 或截图中。 |
 
-本机服务使用非流式 Chat Completions 协议，向所填地址追加 `/chat/completions`；没有路径时先补 `/v1`，完整接口地址不会重复拼接。接口应接收 `model`、`messages`、`stream: false`，并在 `choices[0].message.content` 返回字符串。仅提供 Responses API、流式输出、特殊认证头或查询参数鉴权的服务不能直接使用。
+两种模式都使用非流式 Chat Completions 协议，向所填地址追加 `/chat/completions`；没有路径时先补 `/v1`，完整接口地址不会重复拼接。接口应接收 `model`、`messages`、`stream: false`，并在 `choices[0].message.content` 返回字符串。仅提供 Responses API、流式输出、特殊认证头或查询参数鉴权的服务不能直接使用。下面是协议参考，不代表服务商允许网页直连。
 
 - [Chat Completions 接口参考](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)：例如 `https://api.openai.com/v1`，使用自己有权访问的模型。
 - [本机 Ollama 兼容接口示例](https://docs.ollama.com/api/openai-compatibility)：本机服务已启动且已安装相应模型时，可填 `http://127.0.0.1:11434/v1`，模型 ID 按实际安装填写。工坊不会下载或启动模型。
@@ -63,7 +77,8 @@
 
 | 情况 | 处理 |
 | --- | --- |
-| 只看到下载入口 | 确认通过 Python 启动，并使用终端打印的 127.0.0.1 地址。 |
+| 只看到下载入口 | 请用浏览器直接访问 HTTPS 网页版，而不是本地 HTML 或内嵌框架。旧页面可先备份草稿后刷新。 |
+| 网页直连失败 | 检查网络、HTTPS 地址、浏览器扩展和服务商 CORS 支持。跨域错误不一定表示模型请求没有到达，请先核对用量，不要盲目重试。 |
 | 401 / 403 | 检查密钥、模型权限和服务地址是否匹配。 |
 | 404 / 429 | 核对版本路径和模型 ID，或检查服务商额度及频率限制。 |
 | 返回格式错误 | 选择支持结构化指令和较长输出的模型，缩短材料。工坊要求 JSON 键值对应手册字段，翻译必须返回全部源字段。 |

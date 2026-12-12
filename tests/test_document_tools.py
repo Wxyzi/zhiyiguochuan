@@ -198,13 +198,23 @@ class SiteChromeChecks(unittest.TestCase):
             self.assertIn("LICENSE", bundle.namelist())
             self.assertNotIn(b"data-site-chrome", bundle.read("index.html"))
             for name in bundle.namelist():
-                if name != "LICENSE":
+                if name not in ("LICENSE", "index.html"):
                     self.assertEqual(bundle.read(name), (self.root / "studio" / name).read_bytes())
+            self.assertNotIn("direct.worker.js", bundle.namelist())
+            self.assertNotIn(b"studio-direct", bundle.read("index.html"))
+            self.assertIn(b"connect-src 'none';", bundle.read("index.html"))
+        hosted = (self.root / "studio/index.html").read_text(encoding="utf-8")
+        self.assertIn('name="studio-direct"', hosted)
+        self.assertIn("worker-src 'self'", hosted)
+        self.assertIn("connect-src 'none'", hosted)
+        self.assertTrue((self.root / "studio/direct.worker.js").is_file())
         with ZipFile(self.root / "agent-docs-studio-ai.zip") as bundle:
             self.assertIn("studio_ai.py", bundle.namelist())
             self.assertIn("AI_GUIDE.md", bundle.namelist())
             self.assertIn("studio/assistant.js", bundle.namelist())
             self.assertNotIn(b"studio-local", bundle.read("studio/index.html"))
+            self.assertNotIn(b"studio-direct", bundle.read("studio/index.html"))
+            self.assertNotIn("studio/direct.worker.js", bundle.namelist())
 
 
 if __name__ == "__main__":

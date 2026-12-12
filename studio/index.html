@@ -153,7 +153,7 @@
     </div>
     <section id="aiGuide">
       <h3>用自己的 API 分析提示词、撰写和翻译手册</h3>
-      <p>当前为免费离线模式。API 配置仅在本机版开放。服务商可能按用量收费。</p>
+      <p>当前为免费离线模式。可在<a href="https://wxyzi.github.io/zhiyiguochuan/studio/" target="_blank" rel="noopener noreferrer">网页版</a>直接接入支持跨域的接口，或按以下步骤使用本机版。服务商可能收费。</p>
       <ol>
         <li>下载并解压本机版，准备 Python 3.10 或更新版本。</li>
         <li>在解压目录运行 <code>python studio_ai.py --open</code>。</li>
@@ -167,6 +167,7 @@
     <div id="aiLocal" hidden>
       <div id="aiSetup"></div>
       <section id="aiWorkspace" hidden>
+        <p id="aiDirectState" hidden>网页直连 · 令牌仅用于当前标签页 · 闲置 15 分钟后断开</p>
         <div class="connection">
           <div><strong id="aiModelName"></strong><small id="aiEndpoint"></small></div>
           <button id="aiTest" class="outlined">测试连接</button>
@@ -212,12 +213,20 @@
     </div>
   </dialog>
   <template id="aiConnection">
+    <div id="aiDirectIntro" hidden>
+      <strong>网页直连</strong>
+      <p>仅适用于允许浏览器跨域访问（CORS）的 HTTPS 接口。浏览器无法保密长期密钥，请使用服务商允许的短期、限额令牌。</p>
+    </div>
     <label>API 地址（Chat Completions）
-      <input id="aiUrl" type="url" autocomplete="off" placeholder="https://your-provider.example/v1">
+      <input id="aiUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://your-provider.example/v1">
     </label>
     <label>模型 ID<input id="aiModel" autocomplete="off" placeholder="服务商提供的模型名称"></label>
-    <label>API Key<input type="password" id="aiKey" autocomplete="off" placeholder="仅本机模型可留空"></label>
-    <p>只填写你信任的服务地址。密钥仅暂存在本机服务进程，断开或闲置一小时后清除。保存配置不会调用模型。</p>
+    <label>API Key<input type="password" id="aiKey" autocomplete="off" spellcheck="false" placeholder="仅本机模型可留空"></label>
+    <p id="aiLocalInfo">只填写你信任的服务地址。密钥仅暂存在本机服务进程，断开或闲置一小时后清除。保存配置不会调用模型。</p>
+    <div id="aiWebInfo" hidden>
+      <label class="consent"><input type="checkbox" id="aiTrust"><span>我已核对并信任 <strong id="aiHost"></strong>，同意在本标签页使用临时令牌。</span></label>
+      <p>启用时不调用模型。断开、刷新或闲置 15 分钟后需重新配置。</p>
+    </div>
     <div class="actions">
       <a href="https://github.com/Wxyzi/zhiyiguochuan/blob/main/AI_GUIDE.md" target="_blank" rel="noopener noreferrer">接入指南</a>
       <button id="aiConnect" class="primary">使用此配置</button>

@@ -137,6 +137,9 @@ jobs:
       - name: Add site navigation and styles
         run: python scripts/prepare_site.py site --studio --link case --link github
 
+      - name: Test Pages direct API mode across two local HTTPS origins
+        run: node tests/pages_ai.browser.cjs site/studio
+
       - name: Build PDF
         run: |
           dita \

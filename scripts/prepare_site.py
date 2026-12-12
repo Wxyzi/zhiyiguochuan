@@ -3,6 +3,7 @@
 import argparse
 from html import escape
 from html.parser import HTMLParser
+import json
 import os
 from pathlib import Path
 import re
@@ -11,9 +12,9 @@ from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile, ZIP_DEFLATED
 
 if __package__:
-    from .studio_ai import STUDIO_FILES
+    from .studio_ai import ANALYSIS, FIELDS, LANGUAGES, LIMIT, STUDIO_FILES, system_instruction
 else:
-    from studio_ai import STUDIO_FILES
+    from studio_ai import ANALYSIS, FIELDS, LANGUAGES, LIMIT, STUDIO_FILES, system_instruction
 
 CHROME_MARK = "data-site-chrome"
 PARENT_MARK = "data-parent-site"
@@ -38,6 +39,20 @@ def publish_studio(root):
         bundle.write(Path(__file__).with_name("studio_ai.py"), "studio_ai.py")
         for name in ("LICENSE", "AI_GUIDE.md"):
             bundle.write(STUDIO_SOURCE.parent / name, name)
+    # Only the hosted edition can start the network worker. Both ZIPs keep their original CSP.
+    index = target / "index.html"
+    page = index.read_text(encoding="utf-8")
+    page = page.replace("<head>", '<head><meta name="studio-direct" content="1">', 1)
+    page = page.replace("connect-src 'none';", "connect-src 'none'; worker-src 'self';", 1)
+    index.write_text(page, encoding="utf-8")
+    rules = {
+        "fields": FIELDS, "analysis": ANALYSIS, "limit": LIMIT,
+        "tasks": {action: {lang: system_instruction(action, lang) for lang in LANGUAGES}
+                  for action in ("analyze", "write", "translate")}
+    }
+    worker = (STUDIO_SOURCE / "direct.worker.js").read_text(encoding="utf-8")
+    (target / "direct.worker.js").write_text(
+        '"use strict";\nconst rules = ' + json.dumps(rules) + ';\n' + worker, encoding="utf-8")
 
 
 class References(HTMLParser):
