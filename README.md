@@ -1,21 +1,38 @@
-# 智译国传智能体技术文档
+# 智译国传 · 智能体文档工坊
 
-[在线阅读](https://wxyzi.github.io/zhiyiguochuan/) · [下载 PDF](https://wxyzi.github.io/zhiyiguochuan/pdf/zhiya-guochuan-agent.pdf) · [构建与发布状态](https://github.com/Wxyzi/zhiyiguochuan/actions)
+**[在线编写我的智能体手册](https://wxyzi.github.io/zhiyiguochuan/studio/)** · [下载离线工坊](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio.zip) · [写作教程](https://wxyzi.github.io/zhiyiguochuan/topics/t-write-agent-documentation.html) · [智译国传文档](https://wxyzi.github.io/zhiyiguochuan/) · [English](#english-summary)
 
 [![文档构建](https://github.com/Wxyzi/zhiyiguochuan/actions/workflows/docs.yml/badge.svg)](https://github.com/Wxyzi/zhiyiguochuan/actions/workflows/docs.yml)
 [![文档许可: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![代码许可: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
-这是“智译国传”中文科技新闻汉译英智能体的 DITA 技术文档项目，也是一套**为自己的智能体编写文档的示例**。你可以学习如何整理功能、写操作步骤、记录知识库与模型配置，并将文档发布成网页和 PDF。
+给自己的智能体写一份别人能照着用的手册。选一个例子，换成自己的操作步骤和输入输出，边写边看预览。**不用注册，不用 API 密钥，也不必安装 Oxygen。**
 
-智能体在扣子平台运行；Oxygen 编辑本地文档；Git 保存版本；GitHub Actions 构建文档；GitHub Pages 展示构建结果。更新本仓库不会自动修改扣子中的提示词、知识库或模型设置。
+[![智能体文档工坊：左侧编辑译文审校助手的基本信息，右侧同步预览使用手册](.github/assets/studio-preview.png)](https://wxyzi.github.io/zhiyiguochuan/studio/)
 
-[![在线文档预览：左侧为目录，右侧为“从零为自己的智能体编写技术文档”](.github/assets/site-preview.png)](https://wxyzi.github.io/zhiyiguochuan/topics/t-write-agent-documentation.html)
+## 做出第一份手册
+
+1. [打开工坊](https://wxyzi.github.io/zhiyiguochuan/studio/)，在「选用模板」里选择**译文审校、会议纪要、课程答疑或空白文档**。离线使用请先解压整个 ZIP，再打开其中的 `index.html`。仓库本地副本可以直接打开 `studio/index.html`。
+2. 填写基本信息、快速开始、输入输出、问题处理。操作步骤每行写一步。内置案例是教学示例，请把输入、输出和验证依据一起换成自己的材料。
+3. 点击编辑区下方的「待补充」跳到缺项；写完后把手册交给一位没用过这个智能体的人，看看他能否独立完成任务。
+4. 在「导出文档」选择交付格式。手机上用「编辑 / 预览」切换视图。
+
+| 需要交给谁 | 选择 | 得到什么 |
+| --- | --- | --- |
+| 同学、用户或导师 | 打印 / 另存为 PDF | 浏览器打印窗口中的使用手册，不含表单和工具栏 |
+| GitHub 或 Obsidian 用户 | Markdown 文档 | 一份可继续编辑的 `.md` 文件，也可直接复制 Markdown |
+| 技术写作者 | DITA 工程 | 解压后用 Oxygen 打开 `agent.ditamap`，包含概念、任务和两篇参考主题 |
+| 以后继续填写的自己 | 备份草稿 | 用上传图标导入 `.json`，恢复所有字段。其他格式不支持导入 |
+
+**草稿与隐私**：页面不上传输入内容，不调用大模型。当前浏览器只保留一份本地草稿，换设备、换浏览器、切换模板或清除浏览数据前请导出 JSON。共用电脑上完成后新建空白文档替换旧稿。不要录入密钥、个人信息或未获授权的材料。
+
+“填写完整”只表示字段齐全，不会核实智能体的功能。缺项导出时标为“待补充”；没有验证依据时，“已验证”会按“待验证”导出。
 
 ## 这个仓库能帮你做什么
 
 | 你想要的 | 仓库里现成的东西 |
 | --- | --- |
+| 从浏览器生成一份自己的使用手册 | [文档工坊](https://wxyzi.github.io/zhiyiguochuan/studio/)：实时预览、缺项定位、草稿备份和多格式导出 |
 | 看一份完整的智能体技术文档长什么样 | 智译国传主文档：概念 → 任务 → 参考，共 26 篇主题 |
 | 学会自己写 | 写作教程、章节模板、改写对照、试读方法、版本维护方法 |
 | 直接开写 | `templates/agent-docs/` 四篇空白模板，复制即可用 |
@@ -23,6 +40,8 @@
 | 自动发布成网站和 PDF | GitHub Actions + Pages 工作流、本地一键预览脚本 |
 
 ## 我应该从哪里开始
+
+本项目源自“智译国传”中文科技新闻汉译英智能体的 [DITA 技术文档](https://wxyzi.github.io/zhiyiguochuan/)（[下载原手册 PDF](https://wxyzi.github.io/zhiyiguochuan/pdf/zhiya-guochuan-agent.pdf)）。文档工坊也适用于其他平台的智能体。编写文档不会修改扣子中的提示词、知识库或模型设置。
 
 | 你的目标 | 阅读入口 |
 | --- | --- |
@@ -62,6 +81,8 @@ GitHub 上的 `.dita` 文件是 XML 源文件，排版后的阅读版本请从�
 
 ## 如何为自己的智能体写文档
 
+[![写作教程：左侧为目录，右侧为从零编写技术文档的步骤](.github/assets/site-preview.png)](https://wxyzi.github.io/zhiyiguochuan/topics/t-write-agent-documentation.html)
+
 1. **整理事实**：记录名称、读者、任务、入口、实际功能和限制。用平台配置与运行记录核对；未验证的功能标为“待验证”。
 2. **先写一次成功操作**：从准备输入、提交请求、查看结果写到保存成果。每步写明操作和可观察结果。
 3. **拆分内容**：概念说明用 `concept`，操作步骤用 `task`，参数、格式和问题列表用 `reference`。每篇解决一个问题。
@@ -86,6 +107,12 @@ GitHub 上的 `.dita` 文件是 XML 源文件，排版后的阅读版本请从�
 
 ```text
 zhiya-guochuan-agent-doc/
+  studio/                          # 可直接离线打开的文档工坊
+    index.html                     # 工作台入口
+    examples.js                    # 三份可改写的教学示例
+    document.js                    # 章节字段、缺项检查与导出逻辑
+    studio.js                      # 表单、预览和草稿恢复
+    vendor/                        # 本地图标和 ZIP 库，附第三方许可
   maps/
     zhiya-guochuan-agent.ditamap   # 主地图，组织阅读顺序、发布结构和关系表
     keys.ditamap                    # key 定义，统一管理产品名、平台名、输出部分名等变量
@@ -202,7 +229,7 @@ git push origin main
 
 本仓库配置了 `.github/workflows/docs.yml`，用于实现 Docs-as-Code 流程：
 
-- **CI**：相关文件推送到 `main`/`master`、收到拉取请求或手动运行时，检查主文档、起步模板和完整案例的源文件，执行脚本测试，并构建三套 HTML5 验证引用。
+- **CI**：检查文档源文件并运行 Python 与 Node.js 测试。用 Chrome 离线编辑文档，下载真实 ZIP，解压后用 DITA-OT 严格模式构建，并检查网页链接。
 - **构建**：使用 DITA-OT 4.2.4 生成主文档 HTML5 和中文 PDF，检查 PDF 字体及中文文本；构建产物 `zhiya-guochuan-agent-site` 保留 30 天。
 - **CD**：主分支的推送或手动运行会部署 Pages；拉取请求只构建，不发布。
 
@@ -272,11 +299,13 @@ $dita = Join-Path $oxygenDir 'frameworks\dita\DITA-OT\bin\dita.bat'
 ## 许可
 
 - **文档内容**（`maps/`、`topics/`、`templates/`、`examples/` 等）采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)：可以复制、改写、商用，需署名并注明修改。
-- **代码与配置**（`scripts/`、`tests/`、`styles/`、`.github/`）采用 MIT 许可证。
+- **原创代码与配置**（含 `studio/`）采用 MIT 许可证。工坊示例文字沿用 CC BY 4.0；图标和压缩库见[第三方许可](studio/vendor/NOTICE.txt)。
 
-详见 [LICENSE](LICENSE)。复用模板写自己的智能体文档时，注明“改编自智译国传智能体技术文档”并附仓库链接即可。
+详见 [LICENSE](LICENSE)。使用示例改写时可注明：“改编自 Wxyzi 的[智译国传智能体技术文档](https://github.com/Wxyzi/zhiyiguochuan)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），已替换示例和操作步骤。”
 
 ## English summary
+
+**[Open Agent Docs Studio](https://wxyzi.github.io/zhiyiguochuan/studio/)** or [download the offline ZIP](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio.zip), extract it and open `index.html`. Edit a sample or start from scratch, preview your manual, and export Markdown, a DITA project or a print-ready view. Back up and restore drafts as JSON. No account, model API or server is required. The interface and sample content are in Simplified Chinese.
 
 This repository is the DITA source for the user documentation of **Zhiyi Guochuan**, a Coze-based agent that translates Chinese science and technology news into English. It also works as a **hands-on kit for documenting your own AI agent**:
 

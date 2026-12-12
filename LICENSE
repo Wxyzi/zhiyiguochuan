@@ -1,7 +1,7 @@
 本仓库采用双许可 / This repository is dual-licensed:
 
 1. 文档内容 / Documentation content
-   maps/, topics/, templates/, examples/, ditaval/ 以及 README、CONTRIBUTING、
+   maps/, topics/, templates/, examples/, ditaval/、studio/examples.js 中的示例文字以及 README、CONTRIBUTING、
    CHANGELOG 中的文字与图片，采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）。
    You may share and adapt this material for any purpose, including commercially,
    provided you give appropriate credit, link to the license, and indicate if
@@ -12,7 +12,8 @@
    Summary:      https://creativecommons.org/licenses/by/4.0/deed.zh-hans
 
 2. 代码与配置 / Code and configuration
-   scripts/, tests/, styles/ 和 .github/ 中的文件采用 MIT 许可证，全文如下。
+   scripts/, tests/, styles/, studio/ 和 .github/ 中的原创代码采用 MIT 许可证，全文如下。
+   studio/vendor/ 中的第三方库保留原许可，详见 studio/vendor/NOTICE.txt。
 
 MIT License
 

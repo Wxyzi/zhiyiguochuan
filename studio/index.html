@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在浏览器中编写智能体使用手册。试用译文审校、会议纪要和课程答疑模板，导出 Markdown、PDF 或 Oxygen 可编辑的 DITA 工程。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>智能体文档工坊 | 智译国传</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="vendor/lib.js"></script>
+  <script defer src="document.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark"><i data-lucide="book-open-text"></i></span>
+      <strong>智译国传</strong><span class="product">智能体文档工坊</span>
+    </div>
+    <nav aria-label="项目">
+      <a href="https://wxyzi.github.io/zhiyiguochuan/topics/t-write-agent-documentation.html" target="_blank" rel="noopener noreferrer" title="写作指南" aria-label="写作指南"><i data-lucide="book-open"></i><span>写作指南</span></a>
+      <a href="https://github.com/Wxyzi/zhiyiguochuan" target="_blank" rel="noopener noreferrer" title="GitHub 仓库" aria-label="GitHub 仓库"><i data-lucide="github"></i><span>GitHub</span></a>
+      <div class="dropdown">
+        <button class="primary" id="export" aria-expanded="false" aria-controls="formats"><i data-lucide="download"></i>导出<span>文档</span><i data-lucide="chevron-down"></i></button>
+        <div id="formats" class="menu" hidden>
+          <button data-export="md"><i data-lucide="file-text"></i>Markdown 文档 <small>.md</small></button>
+          <button data-export="print"><i data-lucide="printer"></i>打印 / 另存为 PDF</button>
+          <button data-export="dita"><i data-lucide="archive"></i>DITA 工程 <small>.zip</small></button>
+          <button data-export="json"><i data-lucide="braces"></i>备份草稿 <small>.json</small></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <noscript>请启用 JavaScript 后使用文档工坊。</noscript>
+  <div id="switch" class="seg" aria-label="工作区">
+    <button id="edit" aria-pressed="true"><i data-lucide="pencil-line"></i>编辑</button>
+    <button id="view" aria-pressed="false"><i data-lucide="eye"></i>预览</button>
+  </div>
+  <main>
+    <section class="editor" aria-label="文档编辑">
+      <div class="bar">
+        <h1>文档编辑</h1>
+        <div class="tools">
+          <div class="dropdown">
+            <button id="templates" class="outlined" aria-expanded="false" aria-controls="choices"><i data-lucide="layout-template"></i>选用模板<i data-lucide="chevron-down"></i></button>
+            <div id="choices" class="menu" hidden></div>
+          </div>
+          <button class="icon" id="new" title="新建空白文档" aria-label="新建空白文档"><i data-lucide="file-plus-2"></i></button>
+          <button class="icon" id="open" title="导入 JSON 草稿" aria-label="导入 JSON 草稿"><i data-lucide="upload"></i></button>
+          <input type="file" id="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div id="tabs" aria-label="编辑章节"></div>
+      <div id="fields"></div>
+      <footer>
+        <button id="check"><i data-lucide="circle-check"></i><span id="progress"></span></button>
+        <div class="tools">
+          <button id="previous" class="icon" aria-label="上一节" title="上一节"><i data-lucide="arrow-left"></i></button>
+          <button id="next" class="next"><span></span><i data-lucide="arrow-right"></i></button>
+        </div>
+      </footer>
+    </section>
+    <section class="preview" aria-label="文档预览">
+      <div class="bar">
+        <h2>实时预览</h2>
+        <div class="seg">
+          <button id="rich" aria-pressed="true">正文</button>
+          <button id="source" aria-pressed="false">Markdown</button>
+        </div>
+        <div class="tools">
+          <button class="icon" id="copy" title="复制 Markdown" aria-label="复制 Markdown"><i data-lucide="copy"></i></button>
+          <button class="icon" data-export="print" title="打印 / 另存为 PDF" aria-label="打印或另存为 PDF"><i data-lucide="printer"></i></button>
+          <button class="icon" id="expand" title="展开预览" aria-label="展开预览"><i data-lucide="maximize-2"></i></button>
+        </div>
+      </div>
+      <div class="desk" tabindex="0" aria-label="预览内容">
+        <article id="paper">
+          <div class="mast"><span><i data-lucide="book-open-text"></i>使用手册</span><span id="meta"></span></div>
+          <h1 id="title"></h1>
+          <p id="abstract"></p>
+          <div id="chapters"></div>
+        </article>
+        <pre id="markdown" hidden></pre>
+      </div>
+    </section>
+  </main>
+  <div id="statusbar">
+    <span><i data-lucide="hard-drive"></i><span id="saved"></span></span>
+    <span id="count"></span>
+  </div>
+  <dialog id="review" aria-labelledby="dialogTitle">
+    <h2 id="dialogTitle"></h2><p id="message"></p>
+    <div id="missing"></div>
+    <div class="actions">
+      <button id="cancel" class="outlined">取消</button>
+      <button id="confirm" class="primary">确认</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

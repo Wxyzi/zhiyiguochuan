@@ -8,10 +8,27 @@ from pathlib import Path
 import re
 import shutil
 from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile, ZIP_DEFLATED
 
 CHROME_MARK = "data-site-chrome"
 PARENT_MARK = "data-parent-site"
 STYLE_SOURCE = Path(__file__).resolve().parent.parent / "styles" / "site.css"
+STUDIO_SOURCE = STYLE_SOURCE.parent.parent / "studio"
+STUDIO_FILES = ("index.html", "studio.css", "studio.js", "document.js", "examples.js",
+                "vendor/lib.js", "vendor/NOTICE.txt")
+
+
+def publish_studio(root):
+    """Publish only the public client files, never local drafts or development artifacts."""
+    target = root / "studio"
+    target.mkdir(parents=True, exist_ok=True)
+    with ZipFile(root / "agent-docs-studio.zip", "w", compression=ZIP_DEFLATED) as bundle:
+        for name in STUDIO_FILES:
+            source = STUDIO_SOURCE / name
+            (target / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target / name)
+            bundle.write(source, name)
+        bundle.write(STUDIO_SOURCE.parent / "LICENSE", "LICENSE")
 
 
 class References(HTMLParser):
@@ -96,7 +113,9 @@ def decorate(root, links=(), parent=None):
         page.write_text(content, encoding="utf-8")
 
 
-def prepare(root, include_pdf=True, links=(), parent=None):
+def prepare(root, include_pdf=True, links=(), parent=None, studio=False):
+    if studio:
+        publish_studio(root)
     for page in site_pages(root):
         content = page.read_text(encoding="utf-8")
         parser = References()
@@ -116,10 +135,16 @@ def prepare(root, include_pdf=True, links=(), parent=None):
         if include_pdf and page == root / "index.html" and 'href="pdf/zhiya-guochuan-agent.pdf"' not in content:
             link = '<p class="shortdesc"><a href="pdf/zhiya-guochuan-agent.pdf">查看 PDF 版本</a></p>'
             content = content.replace("</h1>", "</h1>\n" + link, 1)
+        if studio and page == root / "index.html" and 'class="studio-start"' not in content:
+            link = ('<p class="studio-start"><a href="studio/index.html">为我的智能体编写使用手册</a>'
+                    ' · <a href="agent-docs-studio.zip" download>下载离线工坊</a></p>')
+            content = content.replace("</h1>", "</h1>\n" + link, 1)
         page.write_text(content, encoding="utf-8")
     header_links = list(links)
     if include_pdf:
         header_links.insert(0, ("PDF 版本", "pdf/zhiya-guochuan-agent.pdf"))
+    if studio:
+        header_links.insert(0, ("文档工坊", "studio/index.html"))
     decorate(root, header_links, parent)
 
 
@@ -167,6 +192,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path)
     parser.add_argument("--check", action="store_true", help="Check existing output, including the PDF link.")
+    parser.add_argument("--studio", action="store_true", help="Publish the documentation editor and offline ZIP.")
     parser.add_argument("--no-pdf", action="store_true", help="Prepare an HTML-only site without adding a PDF link.")
     parser.add_argument("--link", action="append", default=[], metavar="LABEL=HREF",
                         help="Add a header link; local paths are relative to the site root.")
@@ -177,7 +203,7 @@ def main():
     links = [parse_link(item) for item in args.link]
     parent = parse_link(args.parent, default_label="主文档") if args.parent else None
     if not args.check:
-        prepare(root, include_pdf=not args.no_pdf, links=links, parent=parent)
+        prepare(root, include_pdf=not args.no_pdf, links=links, parent=parent, studio=args.studio)
     check(root, require_pdf=args.check)
 
 

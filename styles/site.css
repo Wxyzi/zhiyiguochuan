@@ -44,6 +44,10 @@ a:hover { text-decoration: underline; }
 .site-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
 .site-links a { color: var(--muted); }
 .site-links a:hover { color: var(--accent); }
+.site-links a[href$="studio/index.html"], .studio-start a:first-child {
+  color: #067569;
+  font-weight: 700;
+}
 
 /* 带侧边目录的文章页 */
 body:has(.site-toc) {

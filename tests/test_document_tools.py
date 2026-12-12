@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from check_docs import inspect
@@ -184,6 +185,20 @@ class SiteChromeChecks(unittest.TestCase):
         self.assertEqual(parse_link("Home=../index.html"), ("Home", "../index.html"))
         with self.assertRaises(SystemExit):
             parse_link("unknown")
+
+    def test_studio_is_standalone_and_packaged(self):
+        prepare(self.root, include_pdf=False, studio=True)
+        with redirect_stdout(io.StringIO()):
+            check(self.root, require_pdf=False)
+        page = (self.root / "topics/a.html").read_text(encoding="utf-8")
+        self.assertIn('href="../studio/index.html"', page)
+        with ZipFile(self.root / "agent-docs-studio.zip") as bundle:
+            self.assertIn("vendor/NOTICE.txt", bundle.namelist())
+            self.assertIn("LICENSE", bundle.namelist())
+            self.assertNotIn(b"data-site-chrome", bundle.read("index.html"))
+            for name in bundle.namelist():
+                if name != "LICENSE":
+                    self.assertEqual(bundle.read(name), (self.root / "studio" / name).read_bytes())
 
 
 if __name__ == "__main__":

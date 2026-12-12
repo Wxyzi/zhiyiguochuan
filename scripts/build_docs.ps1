@@ -66,7 +66,7 @@ try {
         'scripts/prepare_site.py', $exampleOutput, '--no-pdf',
         '--parent', '../../index.html', '--link', 'github'
     )
-    $siteLinks = @('--link', 'case', '--link', 'github')
+    $siteLinks = @('--studio', '--link', 'case', '--link', 'github')
     if ($Pdf) {
         Invoke-Checked $DitaPath @(
             '-i', 'maps/zhiya-guochuan-agent.ditamap', '-f', 'pdf-css-html5',
