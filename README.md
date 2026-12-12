@@ -6,27 +6,56 @@
 [![文档许可: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![代码许可: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
-给自己的智能体写一份别人能照着用的手册。选一个例子，换成自己的操作步骤和输入输出，边写边看预览。**不用注册，不用 API 密钥，也不必安装 Oxygen。**
+从一段提示词或一份行业模板开始，给自己的智能体写一份别人能照着用的中英文手册。可导出 **Word、Markdown、PDF 或 DITA**。不用注册，不用 API 密钥，也不必安装 Oxygen。
 
-[![智能体文档工坊：左侧编辑译文审校助手的基本信息，右侧同步预览使用手册](.github/assets/studio-preview.png)](https://wxyzi.github.io/zhiyiguochuan/studio/)
+[![智能体文档工坊：中英双语模式下编辑译文审校助手的英文手册](.github/assets/studio-bilingual-preview.png)](https://wxyzi.github.io/zhiyiguochuan/studio/)
 
 ## 做出第一份手册
 
-1. [打开工坊](https://wxyzi.github.io/zhiyiguochuan/studio/)，在「选用模板」里选择**译文审校、会议纪要、课程答疑或空白文档**。离线使用请先解压整个 ZIP，再打开其中的 `index.html`。仓库本地副本可以直接打开 `studio/index.html`。
-2. 填写基本信息、快速开始、输入输出、问题处理。操作步骤每行写一步。内置案例是教学示例，请把输入、输出和验证依据一起换成自己的材料。
+1. [浏览社区模板库](https://wxyzi.github.io/zhiyiguochuan/studio/#templates)，选择一个案例或空白文档。也可从「导入提示词」开始。离线使用请先解压整个 ZIP，再打开其中的 `index.html`。仓库本地副本可以直接打开 `studio/index.html`。
+2. 在顶栏选**中文、English 或中英双语**。双语模式下用「当前编辑」切换，分别填写基本信息、快速开始、输入输出和问题处理。内置模板已有中英两套内容，**两种语言独立编辑，不自动互译**。改写后请检查两套手册的数字、步骤和限制是否一致。
 3. 点击编辑区下方的「待补充」跳到缺项；写完后把手册交给一位没用过这个智能体的人，看看他能否独立完成任务。
 4. 在「导出文档」选择交付格式。手机上用「编辑 / 预览」切换视图。
 
 | 需要交给谁 | 选择 | 得到什么 |
 | --- | --- | --- |
+| 需要继续审阅或排版的同事 | Word 文档 | 可编辑的 A4 `.docx`，有分级标题、示例区和页码。双语时英文另起一页 |
 | 同学、用户或导师 | 打印 / 另存为 PDF | 浏览器打印窗口中的使用手册，不含表单和工具栏 |
 | GitHub 或 Obsidian 用户 | Markdown 文档 | 一份可继续编辑的 `.md` 文件，也可直接复制 Markdown |
-| 技术写作者 | DITA 工程 | 解压后用 Oxygen 打开 `agent.ditamap`，包含概念、任务和两篇参考主题 |
-| 以后继续填写的自己 | 备份草稿 | 用上传图标导入 `.json`，恢复所有字段。其他格式不支持导入 |
+| 技术写作者 | DITA 工程 | 解压后用 Oxygen 打开 `agent.ditamap`。双语工程包含中英文子地图，可单独发布 |
+| 以后继续填写的自己 | 备份草稿 | 用上传图标导入 JSON。新版备份保留两套字段和语言选择，旧版会作为中文草稿打开 |
 
 **草稿与隐私**：页面不上传输入内容，不调用大模型。当前浏览器只保留一份本地草稿，换设备、换浏览器、切换模板或清除浏览数据前请导出 JSON。共用电脑上完成后新建空白文档替换旧稿。不要录入密钥、个人信息或未获授权的材料。
 
 “填写完整”只表示字段齐全，不会核实智能体的功能。缺项导出时标为“待补充”；没有验证依据时，“已验证”会按“待验证”导出。
+
+## 从提示词生成初稿
+
+在[工坊](https://wxyzi.github.io/zhiyiguochuan/studio/)选择「导入提示词」，粘贴已脱敏的扣子「人设与回复逻辑」或选择 UTF-8 的 TXT、Markdown 文件。选择提示词使用的语言，核对提取预览，再点「使用初稿」。也可以先试「载入示例」。
+
+```text
+角色：你是科技新闻审校助手。
+任务：检查数字和信息来源是否与原文一致。
+输入：中文原稿和英文译稿。
+工作流程：
+1. 标出原稿中的数字和限定词。
+2. 对照译文，列出差异及建议。
+输出：问题清单与建议修改稿。
+限制：不查证外部事实，不替代编辑复核。
+```
+
+本地规则提取常见中英标题、编号步骤和部分自然语言描述，不运行提示词或调用模型。输入上限 32,000 个字符，每个字段最多 8,000 个字符。初稿为**待验证**，未提供的入口、真实示例和测试记录需要另行补充。提示词中的文字可能进入手册，导入前请先移除敏感信息。使用初稿将替换整个项目，不会与另一语言的旧稿合并。
+
+## 社区模板库
+
+| 翻译与学习 | 工作与服务 |
+| --- | --- |
+| [科技新闻译文审校](https://wxyzi.github.io/zhiyiguochuan/studio/?template=translation-review) | [会议纪要](https://wxyzi.github.io/zhiyiguochuan/studio/?template=meeting-notes) |
+| [课程答疑](https://wxyzi.github.io/zhiyiguochuan/studio/?template=course-qa) | [电商客服](https://wxyzi.github.io/zhiyiguochuan/studio/?template=store-support) |
+| [科研阅读](https://wxyzi.github.io/zhiyiguochuan/studio/?template=research-reader) | [软件缺陷报告](https://wxyzi.github.io/zhiyiguochuan/studio/?template=bug-report) |
+| [博物馆导览](https://wxyzi.github.io/zhiyiguochuan/studio/?template=museum-guide) | [图书馆咨询](https://wxyzi.github.io/zhiyiguochuan/studio/?template=library-help) |
+
+按行业或关键词筛选模板，可单独下载双语 JSON。链接图标只分享已公开模板，不包含你的修改。[投稿须知](templates/community/README.md) · [提交模板或新场景](https://github.com/Wxyzi/zhiyiguochuan/issues/new?template=template_submission.yml)。投稿在 GitHub 公开，由维护者审核后收录。
 
 ## 这个仓库能帮你做什么
 
@@ -109,10 +138,12 @@ GitHub 上的 `.dita` 文件是 XML 源文件，排版后的阅读版本请从�
 zhiya-guochuan-agent-doc/
   studio/                          # 可直接离线打开的文档工坊
     index.html                     # 工作台入口
-    examples.js                    # 三份可改写的教学示例
+    examples.js                    # 从 templates/community/ 生成的离线目录
+    prompt.js                      # 本地提取中英文提示词字段
+    word.js                        # 可编辑的 A4 Word 手册
     document.js                    # 章节字段、缺项检查与导出逻辑
     studio.js                      # 表单、预览和草稿恢复
-    vendor/                        # 本地图标和 ZIP 库，附第三方许可
+    vendor/                        # 本地图标、ZIP 和 Word 库，附第三方许可
   maps/
     zhiya-guochuan-agent.ditamap   # 主地图，组织阅读顺序、发布结构和关系表
     keys.ditamap                    # key 定义，统一管理产品名、平台名、输出部分名等变量
@@ -305,7 +336,7 @@ $dita = Join-Path $oxygenDir 'frameworks\dita\DITA-OT\bin\dita.bat'
 
 ## English summary
 
-**[Open Agent Docs Studio](https://wxyzi.github.io/zhiyiguochuan/studio/)** or [download the offline ZIP](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio.zip), extract it and open `index.html`. Edit a sample or start from scratch, preview your manual, and export Markdown, a DITA project or a print-ready view. Back up and restore drafts as JSON. No account, model API or server is required. The interface and sample content are in Simplified Chinese.
+**[Open Agent Docs Studio](https://wxyzi.github.io/zhiyiguochuan/studio/)** or [download the offline ZIP](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio.zip), extract it and open `index.html`. Choose **English** in the header for an English manual. Start from a [bilingual template](https://wxyzi.github.io/zhiyiguochuan/studio/#templates), a plain-text or Markdown prompt, or a blank document. Export Word, Markdown, DITA or print to PDF. JSON backups keep both language versions. The interface is primarily in Chinese. The editor extracts fields locally; it does not translate text automatically or call a model.
 
 This repository is the DITA source for the user documentation of **Zhiyi Guochuan**, a Coze-based agent that translates Chinese science and technology news into English. It also works as a **hands-on kit for documenting your own AI agent**:
 

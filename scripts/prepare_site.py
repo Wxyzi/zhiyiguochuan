@@ -15,7 +15,7 @@ PARENT_MARK = "data-parent-site"
 STYLE_SOURCE = Path(__file__).resolve().parent.parent / "styles" / "site.css"
 STUDIO_SOURCE = STYLE_SOURCE.parent.parent / "studio"
 STUDIO_FILES = ("index.html", "studio.css", "studio.js", "document.js", "examples.js",
-                "vendor/lib.js", "vendor/NOTICE.txt")
+                "word.js", "prompt.js", "vendor/lib.js", "vendor/word.js", "vendor/NOTICE.txt")
 
 
 def publish_studio(root):

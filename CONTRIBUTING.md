@@ -33,27 +33,29 @@ git switch -c docs/improve-quick-start
 
 ### 为文档工坊增加一种模板
 
-1. 在 [studio/examples.js](studio/examples.js) 的数组里复制一个条目，修改 `title`、`icon` 和 `data`。优先复用现有图标名；保持字段名和 `studio/document.js` 一致。
-2. 用一条简短、自拟的输入贯穿任务步骤、示例输出和问题处理。保留“教学示例”状态，写清示例来源，不用真实客户资料。步骤间用 `\n` 换行。
-3. 直接打开 `studio/index.html`，从「选用模板」找到新模板。确认读者能从输入定位到示例输出，再检查手机预览、Markdown 和 DITA 导出。
-4. 提交时说明适用读者、主要任务，以及一个容易遗漏的人工核对点。只提建议也欢迎使用[案例提议](https://github.com/Wxyzi/zhiyiguochuan/issues/new?template=content_proposal.md)。
+1. 在 [模板源目录](templates/community/README.md) 复制一个 JSON 条目，修改元数据、中文和英文。用一条简短、自拟的输入贯穿任务、示例输出和问题处理。保留“教学示例”状态，写清示例来源，不用真实客户资料。
+2. 执行 `node scripts/build_gallery.cjs` 重新生成静态目录。请勿直接修改 `studio/examples.js`。
+3. 直接打开 `studio/index.html`，在「模板库」中搜索新条目，检查中英文数字、步骤、使用限制和示例是否一致，再检查手机预览、Word 和 DITA 导出。
+4. 一并提交 JSON 源文件和生成目录。无需写代码的用户也可以使用[公开投稿表单](https://github.com/Wxyzi/zhiyiguochuan/issues/new?template=template_submission.yml)。
 
 ### 工坊测试
 
 日常编辑和打开工坊无需安装依赖。修改生成器后可用 Node.js 22、已安装的 Chrome 和以下命令复现测试。测试产物仅写入已忽略的 `build/` 目录。
 
 ```powershell
+node scripts/build_gallery.cjs --check
 node --test tests/studio.test.cjs
 npm install --no-audit --no-fund --ignore-scripts --prefix build/studio-check playwright-core@1.56.1
 node tests/studio.browser.cjs
+python tests/check_studio_docx.py
 ```
 
 浏览器测试在离线环境填写字段，检查草稿和导出。CI 还会解压生成的 `build/studio-check/export.zip`，用 DITA-OT 实际构建。发布工坊和离线包的文件白名单在 `scripts/prepare_site.py` 的 `STUDIO_FILES` 中，增加静态文件时请同步调整。
 
-只有升级图标或 ZIP 库时才需要重建 `studio/vendor/`，请同步检查第三方许可：
+只有升级图标、ZIP 或 Word 库时才需要重建 `studio/vendor/`，请同步检查第三方许可：
 
 ```powershell
-npm install --no-save --ignore-scripts --prefix build/studio-lib esbuild@0.25.12 lucide@0.468.0 fflate@0.8.3
+npm install --no-save --ignore-scripts --prefix build/studio-lib esbuild@0.25.12 lucide@0.468.0 fflate@0.8.3 docx@9.6.1
 node scripts/bundle_studio.cjs
 ```
 

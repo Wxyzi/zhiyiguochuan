@@ -1,4 +1,4 @@
-// Shared by the editor, the printable preview and the two document exporters.
+// Shared by the editor, printable preview and exporters.
 const AgentDocs = (() => {
   const statuses = ["教学示例", "待验证", "已验证"];
   const sections = [
@@ -31,23 +31,55 @@ const AgentDocs = (() => {
     ] }
   ];
   const fields = sections.flatMap(s => s.fields);
+  const english = {
+    titles: ["Overview", "Quick start", "Input and output", "Troubleshooting"],
+    statuses: ["Teaching example", "Unverified", "Verified"],
+    name: "Agent name", version: "Version", summary: "Summary", audience: "Intended users",
+    entry: "Access", limits: "Limitations", status: "Verification status",
+    evidence: "Sources and verification", prerequisites: "Before you start",
+    steps: "Steps", success: "Expected result", input: "Input requirements",
+    output: "Output format", sampleIn: "Example input", sampleOut: "Example output",
+    symptom: "Problem", reason: "Possible cause", fix: "Resolution", verify: "Check the result"
+  };
+  const fieldLabel = (key, label, lang) => lang === "en" ? english[key] : label;
   const blank = () => Object.fromEntries(fields.map(([key]) => [key, key === "status" ? "待验证" : ""]));
   const schema = "zhiyiguochuan/agent-docs/1";
-  const maxSize = 1024 * 1024;
+  const projectSchema = "zhiyiguochuan/agent-docs/2";
+  const maxSize = 2 * 1024 * 1024;
   const serialize = data => JSON.stringify({ schema, data }, null, 2);
   const clean = s => s.toWellFormed ? s.toWellFormed() : Array.from(s, char => /^[\ud800-\udfff]$/.test(char) ? "�" : char).join("");
   const safeText = s => clean(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g, "");
   function parse(text) {
     const { schema: format, data } = JSON.parse(text);
+    if (format !== schema) throw Error("无效的草稿格式");
+    return readFields(data);
+  }
+  function readFields(data) {
     const result = blank();
-    if (format !== schema || !data || !statuses.includes(data.status)) throw Error("无效的草稿格式");
-    for (const key of Object.keys(result)) {
+    if (!data || !statuses.includes(data.status)) throw Error("无效的草稿格式");
+    for (const [key, , , rows] of fields) {
       if (typeof data[key] !== "string" || data[key].length > 8000) throw Error("字段缺失或过长");
       const value = safeText(data[key]).replace(/\r\n?/g, "\n");
-      result[key] = fields.find(([id]) => id === key)[3] ? value : value.replaceAll("\n", " ");
+      result[key] = rows ? value : value.replaceAll("\n", " ");
     }
     return result;
   }
+
+  function project(zh = blank(), en = blank(), mode = "zh") {
+    if (!["zh", "en", "both"].includes(mode)) throw Error("无效的语言选项");
+    return {schema: projectSchema, mode, zh: readFields(zh), en: readFields(en)};
+  }
+  function parseProject(text) {
+    const file = JSON.parse(text);
+    if (file.schema === schema) return project(file.data);
+    if (file.schema !== projectSchema || !file.zh || !file.en || !file.mode) throw Error("无效的草稿格式");
+    return project(file.zh, file.en, file.mode);
+  }
+  const languages = p => p.mode === "both" ? ["zh", "en"] : [p.mode];
+  const documents = p => languages(p).map(lang => documentModel(p[lang], lang));
+  const missing = p => languages(p).flatMap(lang => gaps(p[lang]).map(gap => ({
+    ...gap, lang, label: fieldLabel(gap.key, gap.label, lang)
+  })));
 
   function gaps(data) {
     return sections.flatMap(({ fields }, index) => fields
@@ -61,27 +93,33 @@ const AgentDocs = (() => {
     .replace(/^( *)([-+]|\d+[.)])(?=\s)/gm, (_, spaces, mark) => spaces + mark.slice(0,-1) + "\\" + mark.slice(-1))
     .replaceAll("\n", "  \n");
 
-  function documentModel(data) {
-    const value = key => safeText(data[key]).trim() || "待补充";
-    const chapters = sections.map(({title, slug, fields}) => {
+  function documentModel(data, lang = "zh") {
+    const en = lang === "en";
+    const value = key => safeText(data[key]).trim() || (en ? "To be completed" : "待补充");
+    const chapters = sections.map(({title, slug, fields}, i) => {
       const items = fields.filter(([key]) => !["name", "version", "summary", "status"].includes(key))
         .filter(([key]) => key !== "evidence" || data.evidence.trim() || data.status !== "待验证")
         .map(([key, label]) => {
+          label = fieldLabel(key, label, lang);
           const text = value(key);
           if (key === "steps") return { label, lines: text.split("\n").map(s => s.trim()).filter(Boolean) };
           return { label, text, sample: key === "sampleIn" || key === "sampleOut" };
         });
-      return {title, slug, items};
+      return {title: en ? english.titles[i] : title, slug, items};
     });
     const status = data.status === "已验证" && !data.evidence.trim() ? "待验证" : data.status;
     return {
-      name: data.name.trim() ? value("name") : "未命名智能体",
-      summary: value("summary"), version: value("version"), status, chapters
+      lang, manual: en ? "User guide" : "使用手册",
+      name: data.name.trim() ? value("name") : (en ? "Untitled agent" : "未命名智能体"),
+      summary: value("summary"), version: value("version"), chapters,
+      status: en ? english.statuses[statuses.indexOf(status)] : status
     };
   }
 
+  const metaLine = doc => (doc.lang === "en" ? "Version " : "版本 ") + doc.version + " · " + doc.status;
   function markdown(doc) {
-    const parts = ["# " + md(doc.name), "版本：" + md(doc.version) + " · " + doc.status, md(doc.summary)];
+    if (Array.isArray(doc)) return doc.map(markdown).join("\n---\n\n");
+    const parts = ["# " + md(doc.name), md(metaLine(doc)), md(doc.summary)];
     for (const {title, items} of doc.chapters) {
       parts.push("## " + title);
       for (const {label, text, lines, sample} of items) {
@@ -95,18 +133,33 @@ const AgentDocs = (() => {
   }
 
   function dita(doc) {
+    if (Array.isArray(doc)) {
+      if (doc.length === 1) return dita(doc[0]);
+      const files = {};
+      const refs = doc.map(item => {
+        for (const [name, body] of Object.entries(dita(item))) files[item.lang + "/" + name] = body;
+        return `<mapref href="${item.lang}/agent.ditamap" format="ditamap"/>`;
+      });
+      files["agent.ditamap"] = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="bilingual" xml:lang="zh-CN"><title>${doc.map(d => xml(d.name)).join(" / ")}</title>
+  ${refs.join("\n  ")}
+</map>`;
+      return files;
+    }
+    const en = doc.lang === "en";
     const types = {map: "Map", concept: "Concept", task: "Task", reference: "Reference"};
     function wrap(type, id, title, body) {
       return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE ${type} PUBLIC "-//OASIS//DTD DITA ${types[type]}//EN" "${type}.dtd">
-<${type} id="${id}" xml:lang="zh-CN">
+<${type} id="${id}" xml:lang="${en ? "en" : "zh-CN"}">
   <title>${xml(title)}</title>
   ${body}
 </${type}>
 `;
     }
     const files = {};
-    const meta = doc.name + " · 版本：" + doc.version + " · " + doc.status;
+    const meta = doc.name + " · " + metaLine(doc);
     const paragraph = text => text.split(/\n+/).map(line => `<p>${xml(line)}</p>`).join("");
     const refs = doc.chapters.map(({title, slug, items}, i) => {
       const type = ["concept", "task", "reference", "reference"][i];
@@ -120,7 +173,7 @@ const AgentDocs = (() => {
       ${commands}
     </steps>
     <result>${paragraph(result.text)}</result>
-    <postreq><p>另见<xref href="r-input-output.dita">输入输出</xref>和<xref href="r-troubleshooting.dita">问题处理</xref>。</p></postreq>
+    <postreq><p>${en ? "See " : "另见"}<xref href="r-input-output.dita">${doc.chapters[2].title}</xref>${en ? " and " : "和"}<xref href="r-troubleshooting.dita">${doc.chapters[3].title}</xref>${en ? "." : "。"}</p></postreq>
   </taskbody>`;
       } else {
         const tag = type === "concept" ? "conbody" : "refbody";
@@ -130,12 +183,12 @@ const AgentDocs = (() => {
         }).join("\n    ");
         body = `<${tag}>\n    ${content}\n  </${tag}>`;
       }
-      const description = i === 0 ? meta + "。" + doc.summary : meta;
+      const description = i === 0 ? meta + (en ? ". " : "。") + doc.summary : meta;
       const path = "topics/" + slug + ".dita";
       files[path] = wrap(type, slug, title, `<shortdesc>${xml(description)}</shortdesc>\n  ${body}`);
       return `<topicref href="${path}" type="${type}"/>`;
     });
-    files["agent.ditamap"] = wrap("map", "agent-docs", doc.name + "使用手册", refs.join("\n  "));
+    files["agent.ditamap"] = wrap("map", "agent-docs", doc.name + (en ? " " : "") + doc.manual, refs.join("\n  "));
     return files;
   }
 
@@ -144,6 +197,7 @@ const AgentDocs = (() => {
     return lib.zipSync(Object.fromEntries(entries));
   }
 
-  return {sections, statuses, blank, gaps, parse, serialize, maxSize, documentModel, markdown, dita, archive};
+  return {sections, statuses, blank, gaps, parse, serialize, maxSize, documentModel, markdown, dita, archive,
+    project, parseProject, documents, languages, missing, fieldLabel, english, metaLine, safeText};
 })();
 if (typeof module !== "undefined") module.exports = AgentDocs;

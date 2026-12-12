@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="在浏览器中编写智能体使用手册。试用译文审校、会议纪要和课程答疑模板，导出 Markdown、PDF 或 Oxygen 可编辑的 DITA 工程。">
+  <meta name="description" content="从提示词或社区模板生成中英文智能体使用手册，本地编辑，导出 Word、Markdown、PDF 或 DITA 工程。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>智能体文档工坊 | 智译国传</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="studio.css">
   <script defer src="vendor/lib.js"></script>
+  <script defer src="vendor/word.js"></script>
   <script defer src="document.js"></script>
+  <script defer src="word.js"></script>
+  <script defer src="prompt.js"></script>
   <script defer src="examples.js"></script>
   <script defer src="studio.js"></script>
 </head>
@@ -17,14 +20,20 @@
   <header class="top">
     <div class="brand">
       <span class="mark"><i data-lucide="book-open-text"></i></span>
-      <strong>智译国传</strong><span class="product">智能体文档工坊</span>
+      <strong>智译国传</strong><span class="product"><span>智能体</span>文档工坊</span>
     </div>
     <nav aria-label="项目">
       <a href="https://wxyzi.github.io/zhiyiguochuan/topics/t-write-agent-documentation.html" target="_blank" rel="noopener noreferrer" title="写作指南" aria-label="写作指南"><i data-lucide="book-open"></i><span>写作指南</span></a>
       <a href="https://github.com/Wxyzi/zhiyiguochuan" target="_blank" rel="noopener noreferrer" title="GitHub 仓库" aria-label="GitHub 仓库"><i data-lucide="github"></i><span>GitHub</span></a>
+      <label class="language" title="手册语言"><i data-lucide="languages"></i>
+        <select id="language" aria-label="手册语言">
+          <option value="zh">中文</option><option value="en">English</option><option value="both">中英双语</option>
+        </select>
+      </label>
       <div class="dropdown">
         <button class="primary" id="export" aria-expanded="false" aria-controls="formats"><i data-lucide="download"></i>导出<span>文档</span><i data-lucide="chevron-down"></i></button>
         <div id="formats" class="menu" hidden>
+          <button data-export="docx"><i data-lucide="file-down"></i>Word 文档 <small>.docx</small></button>
           <button data-export="md"><i data-lucide="file-text"></i>Markdown 文档 <small>.md</small></button>
           <button data-export="print"><i data-lucide="printer"></i>打印 / 另存为 PDF</button>
           <button data-export="dita"><i data-lucide="archive"></i>DITA 工程 <small>.zip</small></button>
@@ -43,16 +52,21 @@
       <div class="bar">
         <h1>文档编辑</h1>
         <div class="tools">
-          <div class="dropdown">
-            <button id="templates" class="outlined" aria-expanded="false" aria-controls="choices"><i data-lucide="layout-template"></i>选用模板<i data-lucide="chevron-down"></i></button>
-            <div id="choices" class="menu" hidden></div>
-          </div>
+          <button id="templates" class="outlined" aria-haspopup="dialog"><i data-lucide="layout-template"></i>模板库</button>
+          <button id="fromPrompt" class="outlined" aria-haspopup="dialog"><i data-lucide="file-input"></i>导入提示词</button>
           <button class="icon" id="new" title="新建空白文档" aria-label="新建空白文档"><i data-lucide="file-plus-2"></i></button>
           <button class="icon" id="open" title="导入 JSON 草稿" aria-label="导入 JSON 草稿"><i data-lucide="upload"></i></button>
           <input type="file" id="file" accept=".json,application/json" hidden>
         </div>
       </div>
       <div id="tabs" aria-label="编辑章节"></div>
+      <div id="editLanguages" hidden>
+        <span>当前编辑</span>
+        <div class="seg">
+          <button id="editZh">中文</button>
+          <button id="editEn">English</button>
+        </div>
+      </div>
       <div id="fields"></div>
       <footer>
         <button id="check"><i data-lucide="circle-check"></i><span id="progress"></span></button>
@@ -76,12 +90,15 @@
         </div>
       </div>
       <div class="desk" tabindex="0" aria-label="预览内容">
-        <article id="paper">
-          <div class="mast"><span><i data-lucide="book-open-text"></i>使用手册</span><span id="meta"></span></div>
-          <h1 id="title"></h1>
-          <p id="abstract"></p>
-          <div id="chapters"></div>
-        </article>
+        <article id="paper"></article>
+        <template id="manual">
+          <section class="manual">
+            <div class="mast"><span><i data-lucide="book-open-text"></i><span class="kind"></span></span><span class="meta"></span></div>
+            <h1 class="title"></h1>
+            <p class="abstract"></p>
+            <div class="chapters"></div>
+          </section>
+        </template>
         <pre id="markdown" hidden></pre>
       </div>
     </section>
@@ -90,6 +107,41 @@
     <span><i data-lucide="hard-drive"></i><span id="saved"></span></span>
     <span id="count"></span>
   </div>
+  <dialog id="gallery" aria-labelledby="galleryTitle">
+    <div class="dialogTop">
+      <h2 id="galleryTitle">社区模板库</h2>
+      <button class="icon" data-close title="关闭" aria-label="关闭模板库"><i data-lucide="x"></i></button>
+    </div>
+    <div class="filters">
+      <input type="search" id="search" aria-label="搜索模板" placeholder="搜索名称、用途或作者">
+      <select id="category" aria-label="行业分类"><option value="">全部行业</option></select>
+    </div>
+    <div id="choices"></div>
+    <div class="galleryActions">
+      <button id="empty"><i data-lucide="file-plus-2"></i>空白文档</button>
+      <small id="galleryStatus" role="status"></small>
+      <a id="contribute" href="https://github.com/Wxyzi/zhiyiguochuan/issues/new?template=template_submission.yml" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i>投稿模板</a>
+    </div>
+  </dialog>
+  <dialog id="promptDialog" aria-labelledby="promptTitle">
+    <div class="dialogTop">
+      <h2 id="promptTitle">从提示词生成初稿</h2>
+      <button class="icon" data-close title="关闭" aria-label="关闭提示词导入"><i data-lucide="x"></i></button>
+    </div>
+    <div class="promptTools">
+      <select id="promptLang" aria-label="提示词语言"><option value="zh">中文</option><option value="en">English</option></select>
+      <button id="samplePrompt">载入示例</button>
+      <button id="promptFileButton" class="outlined"><i data-lucide="upload"></i>TXT / MD</button>
+      <input type="file" id="promptFile" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
+    </div>
+    <textarea id="promptText" rows="7" maxlength="32000" aria-label="提示词内容" placeholder="角色：你是一名科技新闻编辑。&#10;任务：核对中英文中的数字和单位。&#10;输入：中文原稿与英文译稿。&#10;输出：问题清单。"></textarea>
+    <p id="extractStatus" role="status"></p>
+    <dl id="extracted"></dl>
+    <div class="actions">
+      <button data-close class="outlined">取消</button>
+      <button id="applyPrompt" class="primary" disabled>使用初稿</button>
+    </div>
+  </dialog>
   <dialog id="review" aria-labelledby="dialogTitle">
     <h2 id="dialogTitle"></h2><p id="message"></p>
     <div id="missing"></div>

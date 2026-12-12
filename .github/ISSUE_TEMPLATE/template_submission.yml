@@ -1,0 +1,40 @@
+name: 投稿智能体文档模板
+description: 分享可复用的中英文案例，或提出新的行业场景。
+title: "[模板] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这是公开投稿。请勿粘贴私有提示词、客户资料、内部地址、令牌或未经授权的内容。
+        提交后由维护者审核，不会自动上架。[模板格式和流程](https://github.com/Wxyzi/zhiyiguochuan/tree/main/templates/community)
+  - type: input
+    id: name
+    attributes:
+      label: 模板名称与行业
+      placeholder: "例如：展品讲解助手 / 文化服务"
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: 读者和任务
+      description: 谁需要它？请给出一条自拟输入、预期输出和一个人工检查点。
+    validations:
+      required: true
+  - type: textarea
+    id: template
+    attributes:
+      label: 可选的双语模板 JSON 或公开链接
+      description: 如已在工坊备份，请先检查 zh 和 en 两套字段，再粘贴脱敏后的 JSON。仅提建议时可留空。
+  - type: input
+    id: credit
+    attributes:
+      label: 希望使用的公开署名
+      description: 可用 GitHub 用户名，不需要真实姓名或邮箱。
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 公开发布确认
+      options:
+        - label: 已检查内容可以公开，不含敏感信息。如果提交了模板文字，我有权按本仓库的 CC BY 4.0 许可分享这些文字。
+          required: true
