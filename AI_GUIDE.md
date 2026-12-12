@@ -1,38 +1,17 @@
-# 文档工坊：接入自己的 API
+# 智能体文档工坊 · Windows 使用指南
 
-**不下载、不安装 Python，直接使用[网页版](https://wxyzi.github.io/zhiyiguochuan/studio/)。** 默认不用 AI，编辑和导出不调用模型。工坊不提供模型额度，第三方服务可能收取费用。
+## 1. 启动和退出
 
-## 1. 网页直连
+1. 下载 [AgentDocsStudio.exe](https://github.com/Wxyzi/zhiyiguochuan/releases/latest/download/AgentDocsStudio.exe)（Windows x64）。这是单文件应用，不用下载源代码、安装 Python 或运行命令。
+2. 双击启动。小窗口显示本机地址，默认浏览器会打开编辑器。可最小化小窗口；如果浏览器没有打开，点「打开编辑器」，或手动访问窗口中的地址。
+3. 可直接编辑并导出文档。需要模型时，打开「AI 助手」，按下节配置。程序不附带模型或额度，调用云端 API 时仍会向所选服务商发送确认过的内容，可能产生费用。
+4. 使用完毕，备份重要草稿，点击 AI 助手里的「断开」，关闭编辑器标签页，在启动窗口点「退出程序」。仅关闭浏览器不会关闭服务。
 
-1. 在浏览器中单独打开[工坊](https://wxyzi.github.io/zhiyiguochuan/studio/)，点「AI 助手」。如果在应用内嵌页面看不到表单，请在新标签页中打开。
-2. 确认服务商允许在浏览器使用 API，并提供适合网页的短期、限额、可撤销令牌。填写 HTTPS 接口地址、模型 ID 和令牌。核对显示的接收域名，勾选确认，再点「启用网页直连」。这一步不会请求模型。
-3. 查看完整目标地址，选择「测试连接」并确认。测试可能计费。连接成功后按下文第 3 节操作。使用结束请点「断开」。
+**下载校验**：本版没有代码签名。只从本仓库 [Releases](https://github.com/Wxyzi/zhiyiguochuan/releases/latest) 下载。在下载目录用 PowerShell 执行 `Get-FileHash .\AgentDocsStudio.exe -Algorithm SHA256`，与同一版本的 `AgentDocsStudio.exe.sha256` 比对。文件来源不明、校验不一致或被系统阻止时请勿运行，不要关闭系统防护。
 
-**浏览器不能保密长期密钥。** 页面脚本、有权限的浏览器扩展和开发者工具可能接触令牌。请勿把长期密钥、共享组织密钥或高额度凭据填入网页。服务商禁止客户端使用密钥或不支持短期凭据时，请使用本机版或自己信任的后端。不要把密钥交给公共跨域代理。参见[密钥安全建议](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety)。
+**草稿迁移**：草稿保存在当前浏览器，按地址和端口区分。默认地址为 `http://127.0.0.1:8765/`。若旧服务仍占用端口，新程序会使用临时地址。先备份草稿，退出旧服务和新程序，再重新双击。原在线编辑器已下架，已有 JSON 备份可用上传图标导入。若旧标签页还开着，先用「导出文档 → 备份草稿」，不要刷新。备份包含两种语言的内容，不包含 API 配置。
 
-### 接口需要支持跨域
-
-网页直接向用户选择的服务商发送请求，不经项目维护者的服务器。接口需要允许来自 `https://wxyzi.github.io` 的跨域请求（来源不含项目路径），支持 OPTIONS 预检和 POST，允许 `Authorization`、`Content-Type` 请求头，并在实际响应上返回允许该来源的 CORS 头。自托管时换成自己网站的来源。来源授权不能替代接口鉴权。[MDN：CORS 跨域请求](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
-
-网页直连使用独立 Web Worker 处理请求。令牌不写入工坊草稿、localStorage、sessionStorage、导出文件或分享链接。断开、刷新、关闭页面或闲置 15 分钟会结束配置。**关闭弹窗不等于断开**。清除本地配置也不会撤销服务商签发的令牌。
-
-### 备选：AI 本机版
-
-服务商不允许网页跨域时，可以使用 [AI 本机版](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio-ai.zip)。网页直连用户可以跳过本节。
-
-1. 准备 Python 3.10 或更新版本。下载并完整解压 AI 本机版。无需安装其他 Python 包。
-2. 在解压后的文件夹打开终端，按下表选择**一条**命令。Windows 可在文件夹地址栏输入 `powershell` 并回车。
-3. 在打开的本机页面点击「AI 助手」。如果没有自动打开，访问终端显示的地址，默认为 `http://127.0.0.1:8765/`。保持终端运行，完成后先点「断开」，再在终端按 Ctrl+C 停止服务。
-
-| 使用环境 | 命令 |
-| --- | --- |
-| Windows，已安装 Python | `python studio_ai.py --open` 或 `py -3 studio_ai.py --open` |
-| macOS / Linux | `python3 studio_ai.py --open` |
-| 从 Git 仓库根目录启动 | `python scripts/studio_ai.py --open` |
-
-端口已被占用时，命令末尾加 `--port 8766`。不要把本机服务发布到公网。请使用终端显示的地址打开 AI 本机版。
-
-**迁移草稿**：网页版、本机地址及不同端口不共用浏览器草稿。先在原页面「导出文档 → 备份草稿」，再到新页面用上传图标导入 JSON。备份包含两种语言的内容，不包含 API 配置。
+**从源码启动（可选）**：开发者或非 Windows 用户可在仓库根目录用 Python 3.10+ 运行 `python scripts/studio_ai.py --open`（macOS / Linux 可用 `python3`）。保持终端运行，结束时按 Ctrl+C。切勿把本机服务发布到公网。
 
 ## 2. 配置模型
 
@@ -42,7 +21,7 @@
 | 模型 ID | 填服务商控制台或本机模型列表中的精确 ID，选择能处理 system 消息并返回 JSON 文本的模型。 |
 | API Key | 只填密钥本身，不加 `Bearer` 前缀。只有本机服务允许留空。不要把密钥放在网址、提示词、Issue 或截图中。 |
 
-两种模式都使用非流式 Chat Completions 协议，向所填地址追加 `/chat/completions`；没有路径时先补 `/v1`，完整接口地址不会重复拼接。接口应接收 `model`、`messages`、`stream: false`，并在 `choices[0].message.content` 返回字符串。仅提供 Responses API、流式输出、特殊认证头或查询参数鉴权的服务不能直接使用。下面是协议参考，不代表服务商允许网页直连。
+工坊使用非流式 Chat Completions 协议，向所填地址追加 `/chat/completions`；没有路径时先补 `/v1`，完整接口地址不会重复拼接。接口应接收 `model`、`messages`、`stream: false`，并在 `choices[0].message.content` 返回字符串。仅提供 Responses API、流式输出、特殊认证头或查询参数鉴权的服务不能直接使用。以下是接口示例。
 
 - [Chat Completions 接口参考](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)：例如 `https://api.openai.com/v1`，使用自己有权访问的模型。
 - [本机 Ollama 兼容接口示例](https://docs.ollama.com/api/openai-compatibility)：本机服务已启动且已安装相应模型时，可填 `http://127.0.0.1:11434/v1`，模型 ID 按实际安装填写。工坊不会下载或启动模型。
@@ -77,8 +56,8 @@
 
 | 情况 | 处理 |
 | --- | --- |
-| 只看到下载入口 | 请用浏览器直接访问 HTTPS 网页版，而不是本地 HTML 或内嵌框架。旧页面可先备份草稿后刷新。 |
-| 网页直连失败 | 检查网络、HTTPS 地址、浏览器扩展和服务商 CORS 支持。跨域错误不一定表示模型请求没有到达，请先核对用量，不要盲目重试。 |
+| 双击后没看到编辑器 | 查看任务栏中的工坊窗口，点击「打开编辑器」。请不要直接打开源码中的 HTML。 |
+| 找不到之前的草稿 | 检查浏览器用户配置、地址和端口是否与之前相同，或导入原来的 JSON 备份。 |
 | 401 / 403 | 检查密钥、模型权限和服务地址是否匹配。 |
 | 404 / 429 | 核对版本路径和模型 ID，或检查服务商额度及频率限制。 |
 | 返回格式错误 | 选择支持结构化指令和较长输出的模型，缩短材料。工坊要求 JSON 键值对应手册字段，翻译必须返回全部源字段。 |

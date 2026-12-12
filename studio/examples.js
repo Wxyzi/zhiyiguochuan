@@ -2,6 +2,7 @@
 const examples = [
   {
     "id": "translation-review",
+    "file": "01-translation-review.json",
     "title": "译文审校",
     "author": "Wxyzi",
     "category": "翻译出版",
@@ -53,6 +54,7 @@ const examples = [
   },
   {
     "id": "meeting-notes",
+    "file": "02-meeting-notes.json",
     "title": "会议纪要",
     "author": "Wxyzi",
     "category": "办公协作",
@@ -104,6 +106,7 @@ const examples = [
   },
   {
     "id": "course-qa",
+    "file": "03-course-qa.json",
     "title": "课程答疑",
     "author": "Wxyzi",
     "category": "教育教学",
@@ -155,6 +158,7 @@ const examples = [
   },
   {
     "id": "store-support",
+    "file": "04-store-support.json",
     "title": "电商客服",
     "author": "Wxyzi",
     "category": "零售服务",
@@ -206,6 +210,7 @@ const examples = [
   },
   {
     "id": "bug-report",
+    "file": "05-bug-report.json",
     "title": "缺陷报告",
     "author": "Wxyzi",
     "category": "软件开发",
@@ -257,6 +262,7 @@ const examples = [
   },
   {
     "id": "library-help",
+    "file": "06-library-help.json",
     "title": "图书馆咨询",
     "author": "Wxyzi",
     "category": "文化服务",
@@ -308,6 +314,7 @@ const examples = [
   },
   {
     "id": "museum-guide",
+    "file": "07-museum-guide.json",
     "title": "博物馆导览",
     "author": "Wxyzi",
     "category": "文化服务",
@@ -359,6 +366,7 @@ const examples = [
   },
   {
     "id": "research-reader",
+    "file": "08-research-reader.json",
     "title": "科研阅读",
     "author": "Wxyzi",
     "category": "科研写作",

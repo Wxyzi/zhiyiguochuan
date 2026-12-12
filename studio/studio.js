@@ -379,7 +379,7 @@
       tool("下载双语模板", "download", () =>
         saveFile(new Blob([JSON.stringify(item, null, 2)], {type: "application/json"}), item.id + ".json"));
       tool("分享模板链接", "link-2", async () => {
-        const link = "https://wxyzi.github.io/zhiyiguochuan/studio/?template=" + encodeURIComponent(item.id);
+        const link = "https://github.com/Wxyzi/zhiyiguochuan/blob/main/templates/community/" + encodeURIComponent(item.file);
         try {
           await navigator.clipboard.writeText(link);
           $("#galleryStatus").textContent = "已复制「" + item.title + "」链接";

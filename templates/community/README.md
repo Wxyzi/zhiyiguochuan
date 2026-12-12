@@ -1,19 +1,19 @@
 # 社区模板库
 
-[在线浏览模板](https://wxyzi.github.io/zhiyiguochuan/studio/#templates) · [投稿或建议](https://github.com/Wxyzi/zhiyiguochuan/issues/new?template=template_submission.yml)
+[下载 Windows 版](https://github.com/Wxyzi/zhiyiguochuan/releases/latest/download/AgentDocsStudio.exe) · [投稿或建议](https://github.com/Wxyzi/zhiyiguochuan/issues/new?template=template_submission.yml)
 
 以下是项目提供的首批教学案例，均为自拟内容，不是实际部署或评测结果。选择下方链接会打开相应模板，不会直接覆盖浏览器中的草稿。
 
 | 行业 | 打开模板 | 使用时重点核对 |
 | --- | --- | --- |
-| 翻译出版 | [译文审校](https://wxyzi.github.io/zhiyiguochuan/studio/?template=translation-review) | 约数、消息来源与测试阶段 |
-| 办公协作 | [会议纪要](https://wxyzi.github.io/zhiyiguochuan/studio/?template=meeting-notes) | 决定和未决事项分开 |
-| 教育教学 | [课程答疑](https://wxyzi.github.io/zhiyiguochuan/studio/?template=course-qa) | 能否回到课程材料核对 |
-| 零售服务 | [电商客服](https://wxyzi.github.io/zhiyiguochuan/studio/?template=store-support) | 不承诺未知库存或时效 |
-| 软件开发 | [缺陷报告](https://wxyzi.github.io/zhiyiguochuan/studio/?template=bug-report) | 复现步骤与预期、实际结果 |
-| 文化服务 | [图书馆咨询](https://wxyzi.github.io/zhiyiguochuan/studio/?template=library-help) | 区域和开放时段一致 |
-| 文化服务 | [博物馆导览](https://wxyzi.github.io/zhiyiguochuan/studio/?template=museum-guide) | 没有虚构确切年代 |
-| 科研写作 | [科研阅读](https://wxyzi.github.io/zhiyiguochuan/studio/?template=research-reader) | 相关不等于因果 |
+| 翻译出版 | [译文审校](01-translation-review.json) | 约数、消息来源与测试阶段 |
+| 办公协作 | [会议纪要](02-meeting-notes.json) | 决定和未决事项分开 |
+| 教育教学 | [课程答疑](03-course-qa.json) | 能否回到课程材料核对 |
+| 零售服务 | [电商客服](04-store-support.json) | 不承诺未知库存或时效 |
+| 软件开发 | [缺陷报告](05-bug-report.json) | 复现步骤与预期、实际结果 |
+| 文化服务 | [图书馆咨询](06-library-help.json) | 区域和开放时段一致 |
+| 文化服务 | [博物馆导览](07-museum-guide.json) | 没有虚构确切年代 |
+| 科研写作 | [科研阅读](08-research-reader.json) | 相关不等于因果 |
 
 ## 不写代码也能投稿
 

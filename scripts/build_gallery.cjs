@@ -19,7 +19,7 @@ const entries = fs.readdirSync(source).filter(name => name.endsWith(".json")).so
     throw Error("Invalid or incomplete bilingual template: " + name);
   }
   ids.add(id);
-  return {id, title, author, category, icon, ...project};
+  return {id, file: name, title, author, category, icon, ...project};
 });
 if (!entries.length) throw Error("No templates found");
 const output = "// Generated from templates/community by scripts/build_gallery.cjs.\n" +

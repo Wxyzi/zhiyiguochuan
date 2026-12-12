@@ -82,7 +82,7 @@ def check_text(text, size):
 
 
 def system_instruction(action, lang):
-    """Shared by the local service and the static Pages worker at build time."""
+    """Constrain outputs to the editor's field schema."""
     if action == "analyze":
         instruction = ("Analyze the supplied agent prompt. Distinguish explicitly stated behavior from "
                        "assumptions. Identify missing information and questions. Do not run the agent.")

@@ -3,9 +3,6 @@
 #assistant { width: min(660px, 94%); max-height: 90dvh; padding: 22px 26px; }
 #assistant .dialogTop { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 #assistant h3 { font-size: 17px; margin: 18px 0 8px; }
-#aiGuide li { margin: 8px 0; }
-#aiGuide ol { padding-left: 22px; }
-#aiGuide code { color: var(--accent); overflow-wrap: anywhere; }
 #assistant .primary { border-radius: 6px; font-size: 14px; }
 #assistant a { color: var(--accent); }
 #assistant a.primary { color: white; }
@@ -13,12 +10,6 @@
 #assistant .actions a:first-child, #aiUndo { margin-right: auto; }
 #aiSetup label, #aiPromptLabel, #aiSetup p { margin-top: 14px; }
 #aiSetup p, #aiAdvice, .connection small, #aiCount { font-size: 13px; }
-#aiSetup #aiDirectIntro { margin-top: 16px; background: #edf7f4; padding: 12px 15px; border-left: 3px solid var(--accent); }
-#aiDirectIntro strong, #aiHost { color: #075f55; overflow-wrap: anywhere; }
-#aiSetup #aiDirectIntro p { margin-top: 4px; }
-#aiSetup #aiWebInfo p { margin-top: 0; }
-#aiDirectState { margin-top: 12px; font-size: 12px; color: var(--accent); }
-#aiGuide p a { color: var(--accent); text-decoration: underline; }
 #aiBusy, .connection, .aiOptions, #assistant .consent {
   display: flex; gap: 10px; align-items: center; margin: 16px 0;
 }

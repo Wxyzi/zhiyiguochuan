@@ -1,30 +1,30 @@
 # 智译国传 · 智能体文档工坊
 
-**[在线编写手册](https://wxyzi.github.io/zhiyiguochuan/studio/)** · [AI 本机版](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio-ai.zip) · [接入自己的 API](AI_GUIDE.md) · [写作教程](https://wxyzi.github.io/zhiyiguochuan/topics/t-write-agent-documentation.html) · [智译国传文档](https://wxyzi.github.io/zhiyiguochuan/) · [English](#english-summary)
+**[下载 Windows x64 版](https://github.com/Wxyzi/zhiyiguochuan/releases/latest/download/AgentDocsStudio.exe)** · [版本与校验值](https://github.com/Wxyzi/zhiyiguochuan/releases/latest) · [接入自己的 API](AI_GUIDE.md) · [写作教程](https://wxyzi.github.io/zhiyiguochuan/topics/t-write-agent-documentation.html) · [智译国传文档](https://wxyzi.github.io/zhiyiguochuan/) · [English](#english-summary)
 
 [![文档构建](https://github.com/Wxyzi/zhiyiguochuan/actions/workflows/docs.yml/badge.svg)](https://github.com/Wxyzi/zhiyiguochuan/actions/workflows/docs.yml)
 [![文档许可: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![代码许可: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
-从一段提示词或八份双语行业模板开始，编写并导出 **Word、Markdown、PDF 或 DITA** 手册。手动编辑与导出，无需账号或密钥。也可直接在网页接入自己的模型，分析提示词、撰写技术文档和中英互译。
+从一段提示词或八份双语行业模板开始，编写并导出 **Word、Markdown、PDF 或 DITA** 手册。手动编辑与导出，无需账号或密钥。可选接入自己的模型，分析提示词、撰写技术文档和中英互译。
 
-**无需安装的 AI 接入**：[打开工坊](https://wxyzi.github.io/zhiyiguochuan/studio/) →「AI 助手」→ 填写 HTTPS 接口、模型 ID 和临时令牌 → 核对接收域名 →「启用网页直连」→「测试连接」。需要服务商允许浏览器跨域访问。请使用可撤销、限额的短期令牌，不要输入长期密钥。
+## 在 Windows 上启动
 
-| 选择 | 使用方式 | 模型调用 |
-| --- | --- | --- |
-| [网页版](https://wxyzi.github.io/zhiyiguochuan/studio/) | 浏览器打开即可，无需下载和 Python | 默认关闭 AI。可选网页直连，服务商须支持 CORS，按次确认，可能收费 |
-| [AI 本机版](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio-ai.zip) | 解压后运行 `python studio_ai.py --open`，点击「AI 助手」 | 自选 Chat Completions 兼容接口，按次确认发送，服务商可能收费 |
+1. 下载 **[AgentDocsStudio.exe](https://github.com/Wxyzi/zhiyiguochuan/releases/latest/download/AgentDocsStudio.exe)**，双击打开。无需安装 Python、解压文件或输入命令。
+2. 编辑器会在默认浏览器中打开，地址为本机的 `127.0.0.1`。保留「智能体文档工坊」小窗口，可最小化；浏览器关闭后点「打开编辑器」即可返回。
+3. 需要 AI 时点击「AI 助手」，填写兼容 Chat Completions 的 API 地址、模型 ID 和密钥，选择「使用此配置」和「测试连接」。请求需确认，服务商可能收费。
+4. 结束前备份重要草稿，断开 AI，在小窗口点「退出程序」。
 
-接口不支持跨域时可选本机版。从仓库启动本机版请运行 `python scripts/studio_ai.py --open`（Python 3.10+，无第三方依赖）。**不要把密钥写入仓库、公开文档、提示词或 Issue。** [配置示例、数据范围与常见错误](AI_GUIDE.md)
+本版未进行代码签名。请从本仓库的 [Releases](https://github.com/Wxyzi/zhiyiguochuan/releases/latest) 下载并核对 SHA-256。[使用指南、草稿迁移与常见问题](AI_GUIDE.md)
 
-[![智能体文档工坊：中英双语模式下编辑译文审校助手的英文手册](.github/assets/studio-bilingual-preview.png)](https://wxyzi.github.io/zhiyiguochuan/studio/)
+[![智能体文档工坊：中英双语模式下编辑译文审校助手的英文手册](.github/assets/studio-bilingual-preview.png)](https://github.com/Wxyzi/zhiyiguochuan/releases/latest/download/AgentDocsStudio.exe)
 
 ## 做出第一份手册
 
-1. [浏览社区模板库](https://wxyzi.github.io/zhiyiguochuan/studio/#templates)，选择一个案例或空白文档。也可从「导入提示词」开始。
+1. 在本机编辑器打开「模板库」，选择一个案例或空白文档。也可从「导入提示词」开始。
 2. 在顶栏选**中文、English 或中英双语**。双语模式下用「当前编辑」切换，分别填写基本信息、快速开始、输入输出和问题处理。切换语言不会自动发起请求。配置 AI 后可在「AI 助手 → 翻译手册」生成另一种语言的初稿。改写后请检查两套手册的数字、步骤和限制是否一致。
 3. 点击编辑区下方的「待补充」跳到缺项；写完后把手册交给一位没用过这个智能体的人，看看他能否独立完成任务。
-4. 在「导出文档」选择交付格式。手机上用「编辑 / 预览」切换视图。
+4. 在「导出文档」选择交付格式。窄窗口下用「编辑 / 预览」切换视图。
 
 | 需要交给谁 | 选择 | 得到什么 |
 | --- | --- | --- |
@@ -34,17 +34,17 @@
 | 技术写作者 | DITA 工程 | 解压后用 Oxygen 打开 `agent.ditamap`。双语工程包含中英文子地图，可单独发布 |
 | 以后继续填写的自己 | 备份草稿 | 用上传图标导入 JSON。新版备份保留两套字段和语言选择，旧版会作为中文草稿打开 |
 
-**草稿与隐私**：不使用 AI 时，工坊不会上传编辑内容。开启 AI 后按需发送经你确认的材料。网页直连令牌不写入草稿或浏览器存储，断开、刷新或闲置 15 分钟后需重新配置。网页版与本机版不共享草稿；切换前请备份 JSON，在新页面用上传图标导入。
+**草稿与隐私**：不使用 AI 时，工坊不会上传编辑内容。开启 AI 后按需发送经你确认的材料。密钥仅保留在当前本机服务会话中，不写入草稿。原在线编辑器已下架，旧版 JSON 备份可用上传图标导入。
 
 “填写完整”只表示字段齐全，不会核实智能体的功能。缺项导出时标为“待补充”；没有验证依据时，“已验证”会按“待验证”导出。
 
 ## 从提示词生成初稿
 
-**AI 模式**：在网页或本机配置后，先「分析提示词」核对目标、限制和缺失信息，再「据此撰写」。也可以直接基于当前正文撰写。生成和翻译都先预览，可选择只补空白或替换目标语言，并重置为待验证。下一步编辑前可撤销。详细步骤见[接入指南](AI_GUIDE.md)。
+**AI 模式**：在本机配置后，先「分析提示词」核对目标、限制和缺失信息，再「据此撰写」。也可以直接基于当前正文撰写。生成和翻译都先预览，可选择只补空白或替换目标语言，并重置为待验证。下一步编辑前可撤销。详细步骤见[接入指南](AI_GUIDE.md)。
 
 **不使用 AI 的规则提取**：
 
-在[工坊](https://wxyzi.github.io/zhiyiguochuan/studio/)选择「导入提示词」，粘贴已脱敏的扣子「人设与回复逻辑」或选择 UTF-8 的 TXT、Markdown 文件。选择提示词使用的语言，核对提取预览，再点「使用初稿」。也可以先试「载入示例」。
+在工坊选择「导入提示词」，粘贴已脱敏的扣子「人设与回复逻辑」或选择 UTF-8 的 TXT、Markdown 文件。选择提示词使用的语言，核对提取预览，再点「使用初稿」。也可以先试「载入示例」。
 
 ```text
 角色：你是科技新闻审校助手。
@@ -63,10 +63,10 @@
 
 | 翻译与学习 | 工作与服务 |
 | --- | --- |
-| [科技新闻译文审校](https://wxyzi.github.io/zhiyiguochuan/studio/?template=translation-review) | [会议纪要](https://wxyzi.github.io/zhiyiguochuan/studio/?template=meeting-notes) |
-| [课程答疑](https://wxyzi.github.io/zhiyiguochuan/studio/?template=course-qa) | [电商客服](https://wxyzi.github.io/zhiyiguochuan/studio/?template=store-support) |
-| [科研阅读](https://wxyzi.github.io/zhiyiguochuan/studio/?template=research-reader) | [软件缺陷报告](https://wxyzi.github.io/zhiyiguochuan/studio/?template=bug-report) |
-| [博物馆导览](https://wxyzi.github.io/zhiyiguochuan/studio/?template=museum-guide) | [图书馆咨询](https://wxyzi.github.io/zhiyiguochuan/studio/?template=library-help) |
+| [科技新闻译文审校](templates/community/01-translation-review.json) | [会议纪要](templates/community/02-meeting-notes.json) |
+| [课程答疑](templates/community/03-course-qa.json) | [电商客服](templates/community/04-store-support.json) |
+| [科研阅读](templates/community/08-research-reader.json) | [软件缺陷报告](templates/community/05-bug-report.json) |
+| [博物馆导览](templates/community/07-museum-guide.json) | [图书馆咨询](templates/community/06-library-help.json) |
 
 按行业或关键词筛选模板，可单独下载双语 JSON。链接图标只分享已公开模板，不包含你的修改。[投稿须知](templates/community/README.md) · [提交模板或新场景](https://github.com/Wxyzi/zhiyiguochuan/issues/new?template=template_submission.yml)。投稿在 GitHub 公开，由维护者审核后收录。
 
@@ -74,7 +74,7 @@
 
 | 你想要的 | 仓库里现成的东西 |
 | --- | --- |
-| 从浏览器生成一份自己的使用手册 | [文档工坊](https://wxyzi.github.io/zhiyiguochuan/studio/)：实时预览、缺项定位、草稿备份和多格式导出 |
+| 在本机生成一份自己的使用手册 | [文档工坊](https://github.com/Wxyzi/zhiyiguochuan/releases/latest/download/AgentDocsStudio.exe)：实时预览、缺项定位、草稿备份和多格式导出 |
 | 看一份完整的智能体技术文档长什么样 | 智译国传主文档：概念 → 任务 → 参考，共 26 篇主题 |
 | 学会自己写 | 写作教程、章节模板、改写对照、试读方法、版本维护方法 |
 | 直接开写 | `templates/agent-docs/` 四篇空白模板，复制即可用 |
@@ -149,7 +149,7 @@ GitHub 上的 `.dita` 文件是 XML 源文件，排版后的阅读版本请从�
 
 ```text
 zhiya-guochuan-agent-doc/
-  studio/                          # 网页版与 AI 本机版共用的编辑器
+  studio/                          # 本机编辑器，打包进 Windows 应用
     index.html                     # 工作台入口
     examples.js                    # 从 templates/community/ 生成的模板目录
     prompt.js                      # 本地提取中英文提示词字段
@@ -190,7 +190,7 @@ zhiya-guochuan-agent-doc/
       workflow-six-steps.svg        # 六步工作流图
       output-five-parts.svg         # 五部分输出结构图
   styles/
-    site.css                        # 网页版样式：顶栏、侧边目录、表格与提示框
+    site.css                        # 文档网站样式：顶栏、侧边目录、表格与提示框
     zh-cn-pdf.css                   # PDF Chemistry 中文字体定制
   templates/agent-docs/              # 可独立复制的最小 DITA 文档集
   examples/review-assistant/         # 已填写内容的教学案例及功能事实表
@@ -273,9 +273,9 @@ git push origin main
 
 本仓库配置了 `.github/workflows/docs.yml`，用于实现 Docs-as-Code 流程：
 
-- **CI**：检查文档源文件并运行 Python 与 Node.js 测试。用 Chrome 测试编辑和 AI 接入，下载真实 ZIP，解压后用 DITA-OT 严格模式构建，并检查网页链接。
+- **CI**：在 Windows 打包并独立运行 EXE，检查文档源文件并运行 Python 与 Node.js 测试。用 Chrome 测试编辑和 AI 接入，下载真实 ZIP，解压后用 DITA-OT 严格模式构建，并检查网页链接。
 - **构建**：使用 DITA-OT 4.2.4 生成主文档 HTML5 和中文 PDF，检查 PDF 字体及中文文本；构建产物 `zhiya-guochuan-agent-site` 保留 30 天。
-- **CD**：主分支的推送或手动运行会部署 Pages；拉取请求只构建，不发布。
+- **CD**：主分支的推送或手动运行会部署 Pages；拉取请求只构建，不发布。Windows 测试包不会覆盖正式下载，发布方式见[贡献指南](CONTRIBUTING.md)。
 
 云端使用开源 DITA-OT HTML5 和 PDF/FOP 转换。本地精排 PDF 使用 Oxygen PDF Chemistry，两者排版可能不同。线上 PDF 入口是 `pdf/zhiya-guochuan-agent.pdf`。
 
@@ -349,9 +349,9 @@ $dita = Join-Path $oxygenDir 'frameworks\dita\DITA-OT\bin\dita.bat'
 
 ## English summary
 
-**[Open Agent Docs Studio](https://wxyzi.github.io/zhiyiguochuan/studio/)** in your browser. Choose **English** for an English manual. Start from a [bilingual template](https://wxyzi.github.io/zhiyiguochuan/studio/#templates), a plain-text or Markdown prompt, or a blank document. Export Word, Markdown, DITA or print to PDF.
+**[Download Agent Docs Studio for Windows x64](https://github.com/Wxyzi/zhiyiguochuan/releases/latest/download/AgentDocsStudio.exe)**. Double-click the EXE to open the local editor in your default browser. No installation or Python required. Keep the launcher open while editing. Back up drafts as JSON before switching browsers or ports. Export Word, Markdown, DITA or print to PDF.
 
-AI is off by default. On Pages, open **AI 助手** to connect directly to a CORS-enabled HTTPS Chat Completions endpoint. Use a short-lived, scoped token approved for browser use, never a long-lived secret. No Python or installation required. If your provider does not allow CORS, extract the [AI desktop ZIP](https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio-ai.zip) and run `python studio_ai.py --open` (Python 3.10+). Provider fees may apply.
+AI is off by default. Use **AI 助手** for a Chat Completions-compatible endpoint, model ID and API key. The local service sends confirmed requests to your chosen provider, which may charge fees. The EXE is unsigned; check its SHA-256 against the [release](https://github.com/Wxyzi/zhiyiguochuan/releases/latest).
 
 This repository is the DITA source for the user documentation of **Zhiyi Guochuan**, a Coze-based agent that translates Chinese science and technology news into English. It also works as a **hands-on kit for documenting your own AI agent**:
 

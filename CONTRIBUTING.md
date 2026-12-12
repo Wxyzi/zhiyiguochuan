@@ -51,11 +51,22 @@ python tests/ai_browser.py
 python tests/check_studio_docx.py
 ```
 
-网页版另有专用的跨域回归测试。先运行 `scripts/build_docs.ps1` 生成站点，再执行 `node tests/pages_ai.browser.cjs build/local-site/studio`。需要本机 Chrome、上述 Playwright 和 OpenSSL（Windows 可用 Git 附带的版本）。测试在两个临时回环 HTTPS 端口上运行，不连接真实模型。仅测试浏览器上下文使用自签证书。
+### Windows 单文件发布
 
-网页专用的 `studio/direct.worker.js` 由 `scripts/prepare_site.py` 注入共享模型指令后发布，不加入AI 本机版的文件清单。修改协议时请同时验证两种 AI 连接方式和不调用 API 的手动编辑流程。
+在 Windows x64 上使用带 Tk 的 Python 3.13 x64 和上面的 Playwright 环境。下列步骤仅供开发者使用，普通用户只需双击 EXE。
 
-浏览器测试在断网环境填写字段，检查草稿和导出。AI 测试使用一次性的本机模拟接口，不需要真实密钥或付费请求。不要在测试、截图或日志里使用真实凭据。CI 还会解压生成的 `build/studio-check/export.zip`，用 DITA-OT 实际构建。网页版和 AI 本机版共用的静态文件白名单在 `scripts/studio_ai.py` 的 `STUDIO_FILES` 中，增加静态文件时请同步调整。
+```powershell
+python -m venv build/windows-env
+.\build\windows-env\Scripts\python.exe -m pip install pyinstaller==6.22.3
+.\build\windows-env\Scripts\python.exe scripts/build_windows.py
+python tests/ai_browser.py build/windows/dist/AgentDocsStudio.exe
+```
+
+测试会把 EXE 单独放到临时目录，从子进程 PATH 移除 Python，再验证重复启动、静态资源、模拟 AI 任务和退出。启动图标 `scripts/studio.ico` 来源于编辑器使用的 Lucide BookOpenText，许可见 `studio/vendor/NOTICE.txt`。
+
+发布时从对应提交的成功工作流取出 `AgentDocsStudio-windows-x64` artifact，核对 SHA-256，将 `AgentDocsStudio.exe` 和 `AgentDocsStudio.exe.sha256` 原名附到同一提交的正式 GitHub Release，标为 latest。不要把二进制文件或密钥提交到源码。Pages 只发布文档和下载链接，不运行编辑器。发布后检查最新下载地址和哈希。
+
+浏览器测试在断网环境填写字段，检查草稿和导出。AI 测试使用一次性的本机模拟接口，不需要真实密钥或付费请求。不要在测试、截图或日志里使用真实凭据。CI 还会解压生成的 `build/studio-check/export.zip`，用 DITA-OT 实际构建。EXE 打包与本机服务共用的静态文件白名单在 `scripts/studio_ai.py` 的 `STUDIO_FILES` 中，增加静态文件时请同步调整。
 
 只有升级图标、ZIP 或 Word 库时才需要重建 `studio/vendor/`，请同步检查第三方许可：
 

@@ -3,54 +3,38 @@
 import argparse
 from html import escape
 from html.parser import HTMLParser
-import json
 import os
 from pathlib import Path
 import re
 import shutil
 from urllib.parse import unquote, urlsplit
-from zipfile import ZipFile, ZIP_DEFLATED
 
 if __package__:
-    from .studio_ai import ANALYSIS, FIELDS, LANGUAGES, LIMIT, STUDIO_FILES, system_instruction
+    from .studio_ai import STUDIO_FILES
 else:
-    from studio_ai import ANALYSIS, FIELDS, LANGUAGES, LIMIT, STUDIO_FILES, system_instruction
+    from studio_ai import STUDIO_FILES
 
 CHROME_MARK = "data-site-chrome"
 PARENT_MARK = "data-parent-site"
 STYLE_SOURCE = Path(__file__).resolve().parent.parent / "styles" / "site.css"
-STUDIO_SOURCE = STYLE_SOURCE.parent.parent / "studio"
+REPO = "https://github.com/Wxyzi/zhiyiguochuan"
+DOWNLOAD = REPO + "/releases/latest/download/AgentDocsStudio.exe"
 
 
-def publish_studio(root):
-    """Publish only the public client files, never local drafts or development artifacts."""
-    target = root / "studio"
-    target.mkdir(parents=True, exist_ok=True)
-    # A reused publication directory may still contain the retired standalone ZIP.
-    (root / "agent-docs-studio.zip").unlink(missing_ok=True)
-    for name in STUDIO_FILES:
-        (target / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(STUDIO_SOURCE / name, target / name)
-    with ZipFile(root / "agent-docs-studio-ai.zip", "w", compression=ZIP_DEFLATED) as bundle:
-        for name in STUDIO_FILES:
-            bundle.write(STUDIO_SOURCE / name, "studio/" + name)
-        bundle.write(Path(__file__).with_name("studio_ai.py"), "studio_ai.py")
-        for name in ("LICENSE", "AI_GUIDE.md"):
-            bundle.write(STUDIO_SOURCE.parent / name, name)
-    # Only the hosted edition can start the network worker. The AI ZIP keeps its original CSP.
-    index = target / "index.html"
-    page = index.read_text(encoding="utf-8")
-    page = page.replace("<head>", '<head><meta name="studio-direct" content="1">', 1)
-    page = page.replace("connect-src 'none';", "connect-src 'none'; worker-src 'self';", 1)
-    index.write_text(page, encoding="utf-8")
-    rules = {
-        "fields": FIELDS, "analysis": ANALYSIS, "limit": LIMIT,
-        "tasks": {action: {lang: system_instruction(action, lang) for lang in LANGUAGES}
-                  for action in ("analyze", "write", "translate")}
-    }
-    worker = (STUDIO_SOURCE / "direct.worker.js").read_text(encoding="utf-8")
-    (target / "direct.worker.js").write_text(
-        '"use strict";\nconst rules = ' + json.dumps(rules) + ';\n' + worker, encoding="utf-8")
+def retire_studio(root):
+    """Remove only previously generated downloads and web assets from an old site."""
+    for name in ("agent-docs-studio.zip", "agent-docs-studio-ai.zip"):
+        (root / name).unlink(missing_ok=True)
+    client = root / "studio"
+    index = client / "index.html"
+    if index.exists():
+        if 'name="studio-direct"' not in index.read_text(encoding="utf-8"):
+            raise SystemExit("Unrecognized studio/index.html. Build in a fresh output directory.")
+        for name in (*STUDIO_FILES, "direct.worker.js"):
+            path = client / name
+            if not path.resolve().is_relative_to(root.resolve()):
+                raise SystemExit("Unexpected path outside the publication directory.")
+            path.unlink(missing_ok=True)
 
 
 class References(HTMLParser):
@@ -135,9 +119,9 @@ def decorate(root, links=(), parent=None):
         page.write_text(content, encoding="utf-8")
 
 
-def prepare(root, include_pdf=True, links=(), parent=None, studio=False):
-    if studio:
-        publish_studio(root)
+def prepare(root, include_pdf=True, links=(), parent=None, desktop=False):
+    if desktop:
+        retire_studio(root)
     for page in site_pages(root):
         content = page.read_text(encoding="utf-8")
         parser = References()
@@ -157,9 +141,13 @@ def prepare(root, include_pdf=True, links=(), parent=None, studio=False):
         if include_pdf and page == root / "index.html" and 'href="pdf/zhiya-guochuan-agent.pdf"' not in content:
             link = '<p class="shortdesc"><a href="pdf/zhiya-guochuan-agent.pdf">查看 PDF 版本</a></p>'
             content = content.replace("</h1>", "</h1>\n" + link, 1)
-        if studio and page == root / "index.html":
-            link = ('<p class="studio-start"><a href="studio/index.html">为我的智能体编写使用手册</a>'
-                    ' · <a href="agent-docs-studio-ai.zip" download>下载 AI 本机版</a></p>')
+        if desktop and CHROME_MARK in content:
+            content = re.sub(r'<a href="(?:\.\./)*studio/index.html">文档工坊</a>',
+                             f'<a href="{DOWNLOAD}">下载 Windows 版</a>', content)
+        if desktop and page == root / "index.html":
+            link = (f'<p class="studio-start"><a href="{DOWNLOAD}">下载智能体文档工坊（Windows x64）</a>'
+                    f' · <a href="{REPO}/blob/main/AI_GUIDE.md">使用指南</a>'
+                    f' · <a href="{REPO}/releases/latest">版本与校验值</a></p>')
             if 'class="studio-start"' in content:
                 content = re.sub(r'<p class="studio-start">.*?</p>', link, content, count=1, flags=re.S)
             else:
@@ -168,8 +156,8 @@ def prepare(root, include_pdf=True, links=(), parent=None, studio=False):
     header_links = list(links)
     if include_pdf:
         header_links.insert(0, ("PDF 版本", "pdf/zhiya-guochuan-agent.pdf"))
-    if studio:
-        header_links.insert(0, ("文档工坊", "studio/index.html"))
+    if desktop:
+        header_links.insert(0, ("下载 Windows 版", DOWNLOAD))
     decorate(root, header_links, parent)
 
 
@@ -217,7 +205,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path)
     parser.add_argument("--check", action="store_true", help="Check existing output, including the PDF link.")
-    parser.add_argument("--studio", action="store_true", help="Publish the web editor and AI desktop ZIP.")
+    parser.add_argument("--desktop", action="store_true", help="Link to the latest Windows application.")
     parser.add_argument("--no-pdf", action="store_true", help="Prepare an HTML-only site without adding a PDF link.")
     parser.add_argument("--link", action="append", default=[], metavar="LABEL=HREF",
                         help="Add a header link; local paths are relative to the site root.")
@@ -228,7 +216,7 @@ def main():
     links = [parse_link(item) for item in args.link]
     parent = parse_link(args.parent, default_label="主文档") if args.parent else None
     if not args.check:
-        prepare(root, include_pdf=not args.no_pdf, links=links, parent=parent, studio=args.studio)
+        prepare(root, include_pdf=not args.no_pdf, links=links, parent=parent, desktop=args.desktop)
     check(root, require_pdf=args.check)
 
 

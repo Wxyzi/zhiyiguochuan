@@ -6,7 +6,6 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from check_docs import inspect
@@ -186,49 +185,41 @@ class SiteChromeChecks(unittest.TestCase):
         with self.assertRaises(SystemExit):
             parse_link("unknown")
 
-    def test_studio_publishes_web_editor_and_only_ai_bundle(self):
-        prepare(self.root, include_pdf=False, studio=True)
+    def test_pages_links_windows_release_without_publishing_editor(self):
+        prepare(self.root, include_pdf=False, desktop=True)
         with redirect_stdout(io.StringIO()):
             check(self.root, require_pdf=False)
-        page = (self.root / "topics/a.html").read_text(encoding="utf-8")
-        self.assertIn('href="../studio/index.html"', page)
-        self.assertFalse((self.root / "agent-docs-studio.zip").exists())
-        home = (self.root / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="agent-docs-studio-ai.zip"', home)
-        self.assertNotIn("agent-docs-studio.zip", home)
-        hosted = (self.root / "studio/index.html").read_text(encoding="utf-8")
-        self.assertNotIn("data-site-chrome", hosted)
-        self.assertIn('name="studio-direct"', hosted)
-        self.assertIn("worker-src 'self'", hosted)
-        self.assertIn("connect-src 'none'", hosted)
-        self.assertTrue((self.root / "studio/direct.worker.js").is_file())
-        with ZipFile(self.root / "agent-docs-studio-ai.zip") as bundle:
-            self.assertIn("studio_ai.py", bundle.namelist())
-            self.assertIn("AI_GUIDE.md", bundle.namelist())
-            self.assertIn("LICENSE", bundle.namelist())
-            self.assertIn("studio/vendor/NOTICE.txt", bundle.namelist())
-            self.assertIn("studio/assistant.js", bundle.namelist())
-            self.assertIn(b"connect-src 'none';", bundle.read("studio/index.html"))
-            for name in bundle.namelist():
-                if name.startswith("studio/") and name != "studio/index.html":
-                    self.assertEqual(bundle.read(name), (self.root / name).read_bytes())
-            self.assertNotIn(b"studio-local", bundle.read("studio/index.html"))
-            self.assertNotIn(b"studio-direct", bundle.read("studio/index.html"))
-            self.assertNotIn("studio/direct.worker.js", bundle.namelist())
+        self.assertFalse((self.root / "studio").exists())
+        self.assertFalse(list(self.root.glob("*.zip")))
+        for name in ("index.html", "topics/a.html"):
+            page = (self.root / name).read_text(encoding="utf-8")
+            self.assertIn("https://github.com/Wxyzi/zhiyiguochuan/releases/latest/download/AgentDocsStudio.exe", page)
+            self.assertNotIn("studio/index.html", page)
+            self.assertNotIn("agent-docs-studio", page)
 
-    def test_republishing_removes_retired_download_and_updates_existing_link(self):
-        old = self.root / "agent-docs-studio.zip"
-        old.write_bytes(b"previous output")
+    def test_republish_cleans_only_old_generated_assets_and_updates_links(self):
+        for name in ("agent-docs-studio.zip", "agent-docs-studio-ai.zip"):
+            (self.root / name).write_bytes(b"previous output")
+        client = self.root / "studio"
+        client.mkdir()
+        (client / "index.html").write_text('<meta name="studio-direct" content="1">')
+        (client / "direct.worker.js").touch()
+        (client / "notes.txt").touch()
         index = self.root / "index.html"
         index.write_text(index.read_text(encoding="utf-8").replace(
-            "</h1>", '</h1><p class="studio-start"><a href="agent-docs-studio.zip">ZIP</a></p>'
+            "</h1>", '</h1><p class="studio-start"><a href="agent-docs-studio-ai.zip">ZIP</a></p>'
         ), encoding="utf-8")
-        prepare(self.root, include_pdf=False, studio=True)
-        self.assertFalse(old.exists())
+        prepare(self.root, include_pdf=False, links=[("文档工坊", "studio/index.html")])
+        for _ in range(2):
+            prepare(self.root, include_pdf=False, desktop=True)
+        self.assertEqual(list(client.iterdir()), [client / "notes.txt"])
+        self.assertFalse(list(self.root.glob("*.zip")))
         home = index.read_text(encoding="utf-8")
         self.assertEqual(home.count('class="studio-start"'), 1)
-        self.assertIn('href="agent-docs-studio-ai.zip"', home)
-        self.assertNotIn(old.name, home)
+        self.assertIn("AgentDocsStudio.exe", home)
+        self.assertNotIn("agent-docs-studio-ai.zip", home)
+        with redirect_stdout(io.StringIO()):
+            check(self.root, require_pdf=False)
 
 
 if __name__ == "__main__":
