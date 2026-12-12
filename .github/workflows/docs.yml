@@ -97,7 +97,7 @@ jobs:
           cp styles/font-mappings-zh-cn.xml "dita-ot-${DITA_OT_VERSION}/plugins/org.dita.pdf2/cfg/fo/font-mappings.xml"
           echo "$PWD/dita-ot-${DITA_OT_VERSION}/bin" >> "$GITHUB_PATH"
 
-      - name: Test the offline editor and publish its exported example locally
+      - name: Test editor exports and the local AI service
         run: |
           npm install --no-audit --no-fund --ignore-scripts --prefix build/studio-check playwright-core@1.56.1
           node tests/studio.browser.cjs

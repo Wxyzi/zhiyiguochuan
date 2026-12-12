@@ -26,20 +26,18 @@ def publish_studio(root):
     """Publish only the public client files, never local drafts or development artifacts."""
     target = root / "studio"
     target.mkdir(parents=True, exist_ok=True)
-    with ZipFile(root / "agent-docs-studio.zip", "w", compression=ZIP_DEFLATED) as bundle:
-        for name in STUDIO_FILES:
-            source = STUDIO_SOURCE / name
-            (target / name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target / name)
-            bundle.write(source, name)
-        bundle.write(STUDIO_SOURCE.parent / "LICENSE", "LICENSE")
+    # A reused publication directory may still contain the retired standalone ZIP.
+    (root / "agent-docs-studio.zip").unlink(missing_ok=True)
+    for name in STUDIO_FILES:
+        (target / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(STUDIO_SOURCE / name, target / name)
     with ZipFile(root / "agent-docs-studio-ai.zip", "w", compression=ZIP_DEFLATED) as bundle:
         for name in STUDIO_FILES:
             bundle.write(STUDIO_SOURCE / name, "studio/" + name)
         bundle.write(Path(__file__).with_name("studio_ai.py"), "studio_ai.py")
         for name in ("LICENSE", "AI_GUIDE.md"):
             bundle.write(STUDIO_SOURCE.parent / name, name)
-    # Only the hosted edition can start the network worker. Both ZIPs keep their original CSP.
+    # Only the hosted edition can start the network worker. The AI ZIP keeps its original CSP.
     index = target / "index.html"
     page = index.read_text(encoding="utf-8")
     page = page.replace("<head>", '<head><meta name="studio-direct" content="1">', 1)
@@ -159,10 +157,13 @@ def prepare(root, include_pdf=True, links=(), parent=None, studio=False):
         if include_pdf and page == root / "index.html" and 'href="pdf/zhiya-guochuan-agent.pdf"' not in content:
             link = '<p class="shortdesc"><a href="pdf/zhiya-guochuan-agent.pdf">查看 PDF 版本</a></p>'
             content = content.replace("</h1>", "</h1>\n" + link, 1)
-        if studio and page == root / "index.html" and 'class="studio-start"' not in content:
+        if studio and page == root / "index.html":
             link = ('<p class="studio-start"><a href="studio/index.html">为我的智能体编写使用手册</a>'
-                    ' · <a href="agent-docs-studio.zip" download>下载离线工坊</a></p>')
-            content = content.replace("</h1>", "</h1>\n" + link, 1)
+                    ' · <a href="agent-docs-studio-ai.zip" download>下载 AI 本机版</a></p>')
+            if 'class="studio-start"' in content:
+                content = re.sub(r'<p class="studio-start">.*?</p>', link, content, count=1, flags=re.S)
+            else:
+                content = content.replace("</h1>", "</h1>\n" + link, 1)
         page.write_text(content, encoding="utf-8")
     header_links = list(links)
     if include_pdf:
@@ -216,7 +217,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path)
     parser.add_argument("--check", action="store_true", help="Check existing output, including the PDF link.")
-    parser.add_argument("--studio", action="store_true", help="Publish the documentation editor and offline ZIP.")
+    parser.add_argument("--studio", action="store_true", help="Publish the web editor and AI desktop ZIP.")
     parser.add_argument("--no-pdf", action="store_true", help="Prepare an HTML-only site without adding a PDF link.")
     parser.add_argument("--link", action="append", default=[], metavar="LABEL=HREF",
                         help="Add a header link; local paths are relative to the site root.")

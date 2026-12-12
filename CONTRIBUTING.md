@@ -53,9 +53,9 @@ python tests/check_studio_docx.py
 
 网页版另有专用的跨域回归测试。先运行 `scripts/build_docs.ps1` 生成站点，再执行 `node tests/pages_ai.browser.cjs build/local-site/studio`。需要本机 Chrome、上述 Playwright 和 OpenSSL（Windows 可用 Git 附带的版本）。测试在两个临时回环 HTTPS 端口上运行，不连接真实模型。仅测试浏览器上下文使用自签证书。
 
-网页专用的 `studio/direct.worker.js` 由 `scripts/prepare_site.py` 注入共享模型指令后发布，不加入离线版或本机版的文件清单。修改协议时请同时验证两种 AI 连接方式和不调用 API 的离线体验。
+网页专用的 `studio/direct.worker.js` 由 `scripts/prepare_site.py` 注入共享模型指令后发布，不加入AI 本机版的文件清单。修改协议时请同时验证两种 AI 连接方式和不调用 API 的手动编辑流程。
 
-浏览器测试在离线环境填写字段，检查草稿和导出。AI 测试使用一次性的本机模拟接口，不需要真实密钥或付费请求。不要在测试、截图或日志里使用真实凭据。CI 还会解压生成的 `build/studio-check/export.zip`，用 DITA-OT 实际构建。发布工坊及两个 ZIP 的静态文件白名单在 `scripts/studio_ai.py` 的 `STUDIO_FILES` 中，增加静态文件时请同步调整。
+浏览器测试在断网环境填写字段，检查草稿和导出。AI 测试使用一次性的本机模拟接口，不需要真实密钥或付费请求。不要在测试、截图或日志里使用真实凭据。CI 还会解压生成的 `build/studio-check/export.zip`，用 DITA-OT 实际构建。网页版和 AI 本机版共用的静态文件白名单在 `scripts/studio_ai.py` 的 `STUDIO_FILES` 中，增加静态文件时请同步调整。
 
 只有升级图标、ZIP 或 Word 库时才需要重建 `studio/vendor/`，请同步检查第三方许可：
 
