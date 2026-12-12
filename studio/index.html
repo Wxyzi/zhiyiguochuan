@@ -8,12 +8,14 @@
   <title>智能体文档工坊 | 智译国传</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="assistant.css">
   <script defer src="vendor/lib.js"></script>
   <script defer src="vendor/word.js"></script>
   <script defer src="document.js"></script>
   <script defer src="word.js"></script>
   <script defer src="prompt.js"></script>
   <script defer src="examples.js"></script>
+  <script defer src="assistant.js"></script>
   <script defer src="studio.js"></script>
 </head>
 <body>
@@ -23,6 +25,7 @@
       <strong>智译国传</strong><span class="product"><span>智能体</span>文档工坊</span>
     </div>
     <nav aria-label="项目">
+      <button id="aiOpen" aria-haspopup="dialog" class="outlined"><i data-lucide="message-square-text"></i>AI 助手</button>
       <a href="https://wxyzi.github.io/zhiyiguochuan/topics/t-write-agent-documentation.html" target="_blank" rel="noopener noreferrer" title="写作指南" aria-label="写作指南"><i data-lucide="book-open"></i><span>写作指南</span></a>
       <a href="https://github.com/Wxyzi/zhiyiguochuan" target="_blank" rel="noopener noreferrer" title="GitHub 仓库" aria-label="GitHub 仓库"><i data-lucide="github"></i><span>GitHub</span></a>
       <label class="language" title="手册语言"><i data-lucide="languages"></i>
@@ -139,9 +142,87 @@
     <dl id="extracted"></dl>
     <div class="actions">
       <button data-close class="outlined">取消</button>
+      <button id="aiAnalyze" class="outlined" hidden>AI 分析</button>
       <button id="applyPrompt" class="primary" disabled>使用初稿</button>
     </div>
   </dialog>
+  <dialog id="assistant" aria-labelledby="aiTitle">
+    <div class="dialogTop">
+      <h2 id="aiTitle">AI 助手</h2>
+      <button class="icon" data-close title="关闭" aria-label="关闭 AI 助手"><i data-lucide="x"></i></button>
+    </div>
+    <section id="aiGuide">
+      <h3>用自己的 API 分析提示词、撰写和翻译手册</h3>
+      <p>当前为免费离线模式。API 配置仅在本机版开放。服务商可能按用量收费。</p>
+      <ol>
+        <li>下载并解压本机版，准备 Python 3.10 或更新版本。</li>
+        <li>在解压目录运行 <code>python studio_ai.py --open</code>。</li>
+        <li>在本机页面的「AI 助手」中配置模型。如需继续当前草稿，先备份 JSON，再在本机版导入。</li>
+      </ol>
+      <div class="actions">
+        <a href="https://github.com/Wxyzi/zhiyiguochuan/blob/main/AI_GUIDE.md" target="_blank" rel="noopener noreferrer">接入指南</a>
+        <a class="primary" href="https://wxyzi.github.io/zhiyiguochuan/agent-docs-studio-ai.zip"><i data-lucide="download"></i>下载 AI 本机版</a>
+      </div>
+    </section>
+    <div id="aiLocal" hidden>
+      <div id="aiSetup"></div>
+      <section id="aiWorkspace" hidden>
+        <div class="connection">
+          <div><strong id="aiModelName"></strong><small id="aiEndpoint"></small></div>
+          <button id="aiTest" class="outlined">测试连接</button>
+          <button id="aiOff">断开</button>
+        </div>
+        <div id="aiEditor">
+          <div class="seg" id="aiActions" aria-label="AI 任务">
+            <button data-task="analyze">分析提示词</button>
+            <button data-task="write">撰写手册</button>
+            <button data-task="translate">翻译手册</button>
+          </div>
+          <div class="aiOptions">
+            <label id="aiSourceLabel">撰写依据
+              <select id="aiSource"><option value="prompt">提示词</option><option value="draft">当前编辑的正文</option></select>
+            </label>
+            <label><span id="aiLangLabel">结果语言</span>
+              <select id="aiLang"><option value="zh">中文</option><option value="en">English</option></select>
+            </label>
+          </div>
+          <label id="aiPromptLabel">智能体提示词
+            <textarea id="aiPrompt" rows="5" maxlength="32000" placeholder="粘贴脱敏后的提示词或任务描述"></textarea>
+          </label>
+          <details id="aiPreview"><summary id="aiCount"></summary><pre id="aiPayload"></pre></details>
+          <label class="consent"><input type="checkbox" id="aiConsent">我同意将以上材料发送给所选服务商，可能产生费用。</label>
+          <div class="actions">
+            <button id="aiUndo" hidden><i data-lucide="arrow-left"></i>撤销上次写入</button>
+            <button id="aiSend" class="primary" disabled>发送并分析</button>
+          </div>
+        </div>
+        <div id="aiReview" hidden>
+          <h3 id="aiResultTitle"></h3>
+          <p id="aiAdvice"></p>
+          <dl id="aiResults"></dl>
+          <div class="actions">
+            <button id="aiBack" class="outlined">返回</button>
+            <button id="aiFill">仅补空白</button>
+            <button id="aiApply" class="primary">写入草稿</button>
+          </div>
+        </div>
+      </section>
+      <div id="aiBusy" hidden><span>等待模型返回…</span><button class="outlined" id="aiCancel">停止等待</button></div>
+      <p id="aiNotice" role="status"></p>
+    </div>
+  </dialog>
+  <template id="aiConnection">
+    <label>API 地址（Chat Completions）
+      <input id="aiUrl" type="url" autocomplete="off" placeholder="https://your-provider.example/v1">
+    </label>
+    <label>模型 ID<input id="aiModel" autocomplete="off" placeholder="服务商提供的模型名称"></label>
+    <label>API Key<input type="password" id="aiKey" autocomplete="off" placeholder="仅本机模型可留空"></label>
+    <p>只填写你信任的服务地址。密钥仅暂存在本机服务进程，断开或闲置一小时后清除。保存配置不会调用模型。</p>
+    <div class="actions">
+      <a href="https://github.com/Wxyzi/zhiyiguochuan/blob/main/AI_GUIDE.md" target="_blank" rel="noopener noreferrer">接入指南</a>
+      <button id="aiConnect" class="primary">使用此配置</button>
+    </div>
+  </template>
   <dialog id="review" aria-labelledby="dialogTitle">
     <h2 id="dialogTitle"></h2><p id="message"></p>
     <div id="missing"></div>

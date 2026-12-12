@@ -32,7 +32,7 @@
     try {
       lastSaved = localStorage.getItem(storageKey);
       if (lastSaved !== null) project = D.parseProject(lastSaved);
-      storageMessage(lastSaved === null ? "本地编辑 · 内容不上传" : "已恢复本机草稿");
+      storageMessage(lastSaved === null ? "本地编辑 · 未修改" : "已恢复本机草稿");
     } catch {
       storageMessage("无法恢复本机草稿，请使用 JSON 备份");
     }
@@ -224,18 +224,19 @@
   }
   $("#cancel").onclick = () => dialog.close();
 
+  function loadProject(next, lang = D.languages(next)[0]) {
+    document.querySelectorAll("dialog[open]").forEach(item => item.close());
+    notify("");
+    project = next;
+    active = 0;
+    save();
+    previewMode(false);
+    editLanguage(lang);
+    sourceMode(false);
+    $("#name").focus();
+  }
   function replace(next, label) {
-    const apply = () => {
-      document.querySelectorAll("dialog[open]").forEach(item => item.close());
-      notify("");
-      project = next;
-      active = 0;
-      save();
-      sourceMode(false);
-      previewMode(false);
-      editLanguage(D.languages(project)[0]);
-      $("#name").focus();
-    };
+    const apply = () => loadProject(next);
     if (lastSaved !== null || dirty) {
       ask(label + "？", "当前浏览器只保留一份草稿。替换后原稿将不可恢复，如需保留请先导出 JSON 备份。", "替换草稿", apply);
     } else apply();
@@ -488,6 +489,7 @@
   StudioLib.draw();
   restore();
   editLanguage(D.languages(project)[0]);
+  installAssistant({project: () => project, editing: () => editing, loadProject, ask, notify});
   const shared = new URLSearchParams(location.search).get("template");
   if (shared) openGallery(shared);
   else if (location.hash === "#templates") openGallery();

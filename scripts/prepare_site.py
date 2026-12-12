@@ -10,12 +10,15 @@ import shutil
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile, ZIP_DEFLATED
 
+if __package__:
+    from .studio_ai import STUDIO_FILES
+else:
+    from studio_ai import STUDIO_FILES
+
 CHROME_MARK = "data-site-chrome"
 PARENT_MARK = "data-parent-site"
 STYLE_SOURCE = Path(__file__).resolve().parent.parent / "styles" / "site.css"
 STUDIO_SOURCE = STYLE_SOURCE.parent.parent / "studio"
-STUDIO_FILES = ("index.html", "studio.css", "studio.js", "document.js", "examples.js",
-                "word.js", "prompt.js", "vendor/lib.js", "vendor/word.js", "vendor/NOTICE.txt")
 
 
 def publish_studio(root):
@@ -29,6 +32,12 @@ def publish_studio(root):
             shutil.copyfile(source, target / name)
             bundle.write(source, name)
         bundle.write(STUDIO_SOURCE.parent / "LICENSE", "LICENSE")
+    with ZipFile(root / "agent-docs-studio-ai.zip", "w", compression=ZIP_DEFLATED) as bundle:
+        for name in STUDIO_FILES:
+            bundle.write(STUDIO_SOURCE / name, "studio/" + name)
+        bundle.write(Path(__file__).with_name("studio_ai.py"), "studio_ai.py")
+        for name in ("LICENSE", "AI_GUIDE.md"):
+            bundle.write(STUDIO_SOURCE.parent / name, name)
 
 
 class References(HTMLParser):

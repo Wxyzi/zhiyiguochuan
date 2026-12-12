@@ -47,10 +47,11 @@ node scripts/build_gallery.cjs --check
 node --test tests/studio.test.cjs
 npm install --no-audit --no-fund --ignore-scripts --prefix build/studio-check playwright-core@1.56.1
 node tests/studio.browser.cjs
+python tests/ai_browser.py
 python tests/check_studio_docx.py
 ```
 
-浏览器测试在离线环境填写字段，检查草稿和导出。CI 还会解压生成的 `build/studio-check/export.zip`，用 DITA-OT 实际构建。发布工坊和离线包的文件白名单在 `scripts/prepare_site.py` 的 `STUDIO_FILES` 中，增加静态文件时请同步调整。
+浏览器测试在离线环境填写字段，检查草稿和导出。AI 测试使用一次性的本机模拟接口，不需要真实密钥或付费请求。不要在测试、截图或日志里使用真实凭据。CI 还会解压生成的 `build/studio-check/export.zip`，用 DITA-OT 实际构建。发布工坊及两个 ZIP 的静态文件白名单在 `scripts/studio_ai.py` 的 `STUDIO_FILES` 中，增加静态文件时请同步调整。
 
 只有升级图标、ZIP 或 Word 库时才需要重建 `studio/vendor/`，请同步检查第三方许可：
 

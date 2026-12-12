@@ -26,6 +26,10 @@ async function run() {
     }
     await page.goto(pathToFileURL(path.resolve(__dirname, "../studio/index.html")).href);
     assert.equal(await text("#title"), examples[0].zh.name);
+    await click("#aiOpen");
+    assert.ok(await page.isVisible("#aiGuide"));
+    assert.equal(await page.locator("#aiKey").count(), 0);
+    await click("#assistant [data-close]");
     for (const [i, section] of sections.entries()) {
       await click("#tabs button:nth-child(" + (i + 1) + ")");
       for (const [key] of section.fields) {

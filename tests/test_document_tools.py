@@ -193,12 +193,18 @@ class SiteChromeChecks(unittest.TestCase):
         page = (self.root / "topics/a.html").read_text(encoding="utf-8")
         self.assertIn('href="../studio/index.html"', page)
         with ZipFile(self.root / "agent-docs-studio.zip") as bundle:
+            self.assertNotIn("studio_ai.py", bundle.namelist())
             self.assertIn("vendor/NOTICE.txt", bundle.namelist())
             self.assertIn("LICENSE", bundle.namelist())
             self.assertNotIn(b"data-site-chrome", bundle.read("index.html"))
             for name in bundle.namelist():
                 if name != "LICENSE":
                     self.assertEqual(bundle.read(name), (self.root / "studio" / name).read_bytes())
+        with ZipFile(self.root / "agent-docs-studio-ai.zip") as bundle:
+            self.assertIn("studio_ai.py", bundle.namelist())
+            self.assertIn("AI_GUIDE.md", bundle.namelist())
+            self.assertIn("studio/assistant.js", bundle.namelist())
+            self.assertNotIn(b"studio-local", bundle.read("studio/index.html"))
 
 
 if __name__ == "__main__":

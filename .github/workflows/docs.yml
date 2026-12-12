@@ -20,6 +20,7 @@ on:
       - 'topics/**'
       - 'templates/**'
       - 'studio/**'
+      - 'AI_GUIDE.md'
       - 'LICENSE'
       - 'examples/**'
       - 'scripts/**'
@@ -35,6 +36,7 @@ on:
       - 'topics/**'
       - 'templates/**'
       - 'studio/**'
+      - 'AI_GUIDE.md'
       - 'LICENSE'
       - 'examples/**'
       - 'scripts/**'
@@ -99,6 +101,7 @@ jobs:
         run: |
           npm install --no-audit --no-fund --ignore-scripts --prefix build/studio-check playwright-core@1.56.1
           node tests/studio.browser.cjs
+          python tests/ai_browser.py
           python tests/check_studio_docx.py
           python -m zipfile -e build/studio-check/export.zip build/studio-check/source
           dita -i build/studio-check/source/agent.ditamap -f html5 -o build/studio-check/site --processing-mode=strict
